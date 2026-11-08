@@ -1,5 +1,21 @@
-Les règles de codes : 
+Les règles du projet : 
     - Nom des variables : 
         - snake_case
         - anglais
         - 3 mots maximum
+    
+    - Database : ProjetPHP
+    Le fichier sql est dans le dossier "database". Je crois qu'il faut l'importer depuis l'interface PHPmyAdmin pour avoir accès à la base de données et l'exporter et remplacer le fichier sql avant de commit si des changements y sont effectués.
+        - user : 
+            - email (primary key)
+            - avatar (chemin d'image)
+            - firstname
+            - lastname
+            - birth_date
+            - password (sécurisé)
+            - id_address (foreign key)
+        - address :
+            - id_address (primary key)
+            - zipcode
+            - city
+            - street

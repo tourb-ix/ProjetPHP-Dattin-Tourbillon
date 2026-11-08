@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+    <html lang="fr">
+        <head>
+            <meta charset="UTF-8"/>
+            <title>Internet Movies Database & co</title>
+        </head>
+        <body>
+            <header>
+                <a href="../homepage/homepage.php">Accueil</a>
+                <a href="../profil/profil.php"><img id="avatar_profil" src="../profil/avatar/avatar_neutre.png" alt="Photo de profil neutre grise"/></a>
+                <a href="../search/search.php">Recherche</a>
+                <a href="../category/category.php">Catégories</a>
+                <a href="../cart/cart.php">Panier</a>
+            </header>
