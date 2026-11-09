@@ -1,0 +1,27 @@
+header{
+    display:flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border: 2px black solid;
+}
+
+#logo_site{
+    width: 100px;;
+    height:100px;
+}
+
+#avatar_profil{
+    padding:15px;
+    width:50px;
+    height:50px;
+}
+
+footer{
+    display:flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    border: 2px black solid;
+    margin-top: 20px;
+}

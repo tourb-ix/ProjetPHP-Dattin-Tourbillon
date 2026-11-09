@@ -19,3 +19,5 @@ Les règles du projet :
             - zipcode
             - city
             - street
+
+Le fichier config.php créer une constante à utiliser partout pour uniformiser les chemins entre les fichiers
