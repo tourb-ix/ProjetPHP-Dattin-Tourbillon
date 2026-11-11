@@ -1,5 +1,5 @@
             <footer>
-                <a href="#">Haut de page</a>
+                <a href="#">Top of the page</a>
             </footer>
         </body>
     </html>
