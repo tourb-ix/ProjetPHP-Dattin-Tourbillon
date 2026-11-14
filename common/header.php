@@ -6,7 +6,7 @@
             <link href="/common/common.css" rel="stylesheet" />
             <?php 
                 if(!empty($link_css)){
-                    echo "<link href='$link' rel='stylesheet' />";
+                    echo "<link href='$link_css' rel='stylesheet' />";
                 };
             ?>
         </head>
