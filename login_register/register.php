@@ -27,13 +27,13 @@
 ?>
 
 <main>
-    <h2>Do you want to join the community of <span style="color:black">Internet Movie Database & co</span> ?</h2>
+    <h2>Do you want to join the community of <span id="join">Internet Movie Database & co</span> ?</h2>
     <form action="" method="POST">
-        <p style="text-decoration:underline;">Connection informations</p>
+        <p class="form_section">Connection informations</p>
 
 <!--email-->
 
-        <label for="email">Email <span style="color:red">*</span></label>
+        <label for="email">Email <span class="star">*</span></label>
         <input type="email" id="email" name="email" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" placeholder="exemple@email.com" value="<?php echo trim(htmlspecialchars((string)$email)); ?>" required/>
         <?php
             if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -44,10 +44,10 @@
 
 <!--password-->
 
-        <label for="password">Password <span style="color:red">*</span></label>
+        <label for="password">Password <span class="star">*</span></label>
         <input type="password" id="password" name="password" placeholder="Password" pattern="(?=.*[A-Z])(?=.*[\W_]).{7,}" value="<?php echo trim(htmlspecialchars((string)$password)); ?>" />
 
-        <label for="password_confirm">Password confirmation <span style="color:red">*</span></label>
+        <label for="password_confirm">Password confirmation <span class="star">*</span></label>
         <input type="password" id="pass_confirm" name="password_confirm" placeholder="Password" value="<?php echo trim(htmlspecialchars((string)$password_confirm)); ?>" />
         <?php
             if($password!=$password_confirm){
@@ -55,16 +55,16 @@
             }
         ?>
 
-        <p style="text-decoration:underline;">Personnal informations</p>
+        <p class="form_section">Personnal informations</p>
 
 <!--firstname-->
 
-        <label for="firstname">Firstname <span style="color:red">*</span></label>
+        <label for="firstname">Firstname <span class="star">*</span></label>
         <input type="text" id="firstname" name="firstname" placeholder="John" value="" />
 
 <!--lastname-->
 
-        <label for="lastname">Lastname <span style="color:red">*</span></label>
+        <label for="lastname">Lastname <span class="star">*</span></label>
         <input type="text" id="lastname" name="lastname" placeholder="Doe" value="" />
 
 <!--birsth_date-->
@@ -72,7 +72,7 @@
         <label for="birth_date">Date of birth</label>
         <input type="text" id="birth_date" name="birth_date" placeholder="dd/mm/yyyy or dd-mm-yyyy" value=""/>
 
-        <p style="text-decoration:underline;">Address</p>
+        <p class="form_section">Address</p>
 
         <label for="zipcode">Zipcode</label>
         <input type="text" id="zipcode" name="zipcode" placeholder="00000 or other formats" value=""/>
