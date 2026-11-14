@@ -3,14 +3,3 @@ form{
     flex-direction: column;
 }
 
-.error_input{
-    display:none;
-}
-
-input:user-invalid{
-    border:2px red solid;
-}
-
-input:user-invalid + .error-message {
-    display: block;
-}
