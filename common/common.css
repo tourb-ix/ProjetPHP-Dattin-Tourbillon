@@ -76,6 +76,7 @@ header::before {
 #account_links {
   display: flex;
   align-items: center;
+}
   
 #links_pages{
     display:flex;
@@ -222,18 +223,18 @@ label {
   color: #ff4444;
 }
 
-.error_input {
-  display: none;
-  color: #ff6666;
-  font-size: 0.9rem;
-}
-
 input:user-invalid {
   border: 2px red solid;
 }
 
-input:user-invalid + .error-message {
-  display: block;
+.error_message{
+  color:red;
+  font-weight: bold ;
+}
+
+.success_message{
+  color:lightgreen;
+  font-weight: bold ;
 }
 
 button,
