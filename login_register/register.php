@@ -12,7 +12,8 @@
     $email_error="";
     $password_error="";
     
-    $link_css='/login_register/login_register.css';
+    $links_css=['/login_register/login_register.css'];
+    $links_js=['/login_register/register.js'];
     require_once __DIR__.'/../config.php';
     include ROOT_PATH.'/common/header.php';
 
@@ -61,6 +62,9 @@
 
 <!--password-->
 
+        
+        <label for="password">Password <span class="star">*</span></label>
+        <input type="password" id="password" name="password" placeholder="Password" pattern="(?=.*[A-Z])(?=.*[\W_]).{7,}" value="<?php echo trim(htmlspecialchars((string)$password)); ?>" required />
         <p>Password conditions :</p>
         <ul aria-labelledby="password conditions">
             <li>At least 7 caracters</li>
@@ -68,9 +72,6 @@
             <li>At least one number</li>
             <li>At least one special caracter</li>
         </ul>
-        <label for="password">Password <span class="star">*</span></label>
-        <input type="password" id="password" name="password" placeholder="Password" pattern="(?=.*[A-Z])(?=.*[\W_]).{7,}" value="<?php echo trim(htmlspecialchars((string)$password)); ?>" required />
-
         <label for="password_confirm">Password confirmation <span class="star">*</span></label>
         <input type="password" id="pass_confirm" name="password_confirm" placeholder="Password" value="<?php echo trim(htmlspecialchars((string)$password_confirm)); ?>" required/>
         <?php

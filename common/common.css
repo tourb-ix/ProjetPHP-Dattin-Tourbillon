@@ -68,15 +68,6 @@ header::before {
     0 2px 5px rgba(0, 0, 0, 0.4);
 }
 
-#liens_pages {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-grow: 1;
-  margin-left: 10%;
-  margin-right: 10%;
-}
-
 #logo_site {
   width: 100px;
   height: 100px;
@@ -85,6 +76,14 @@ header::before {
 #account_links {
   display: flex;
   align-items: center;
+  
+#links_pages{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-grow : 1;
+    margin-left: 10%;
+    margin-right: 10%;
 }
 
 #account_links a {
