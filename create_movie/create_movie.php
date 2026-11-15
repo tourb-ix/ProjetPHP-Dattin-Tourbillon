@@ -7,26 +7,42 @@ include ROOT_PATH . '/common/header.php';
  *               CONNEXION A LA BASE DE DONNEES                   *
  ******************************************************************/
 
-$pdo = new PDO(
-    "mysql:host=localhost;dbname=imdbco;charset=utf8",
-    "root",
-    ""
+$pdo = new PDO( // Création d'un objet PDO (interface PHP permettant de communiquer avec une base de données)
+    "mysql:host=localhost;dbname=imdbco;charset=utf8",  // Chaîne de connexion :
+                                                        // mysql -> on utilise le serveur MySQL
+                                                        // host=localhost   -> le serveur MySQL est sur cette machine
+                                                        // dbname=imdbco    -> nom de la base de données à utiliser
+                                                        // charset=utf8     -> encodage UTF-8 pour gérer les accents et caractères spéciaux
+    "root", // Nom de l'utilisateur MySQL
+    ""      // Il n'y a pas de mot de passe
 );
 
-$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
+$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);  // Configuration du mode de gestion des erreurs de PDO
+                                                                // ATTR_ERRMODE indique que l'on souhaite modifier la façon
+                                                                // dont PDO réagit lorsqu'une erreur se produit
+                                                                // ERRMODE_EXCEPTION signifie que PDO lancera une exception
+                                                                // (erreur PHP contrôlable avec try/catch) en cas de problème
 
 /******************************************************************
  *      RECUPERATION DES DONNEES NECESSAIRES AU FORMULAIRE        *
  ******************************************************************/
 
 // Liste des catégories pour les menus déroulants
-$categories = $pdo->query("
+$categories = $pdo->query(" 
     SELECT *
     FROM category
     ORDER BY name
-")->fetchAll(PDO::FETCH_ASSOC);
+") 
+->fetchAll(PDO::FETCH_ASSOC);
 
+
+// $categories = $pdo->query("---------Exécute une requête SQL pour récupérer toutes les catégories 
+//                                     (la flèche simple est un opérateur d'objet servant à agir sur une instance de classe)
+//     SELECT *------------------------Sélectionne toutes les colonnes de la table category
+//     FROM category-------------------Depuis la table category
+//     ORDER BY name-------------------Trie les catégories par ordre alphabétique sur le nom
+// ")----------------------------------Exécute la requête SQL
+// ->fetchAll(PDO::FETCH_ASSOC);-------Récupère tous les résultats sous forme d'un tableau associatif
 
 // Liste des acteurs existants pour l'auto-complétion
 $actors = $pdo->query("
@@ -49,27 +65,27 @@ $directors = $pdo->query("
  *                   TRAITEMENT DU FORMULAIRE                     *
  ******************************************************************/
 
-if (isset($_POST['createMovie'])) {
+if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a été cliqué
 
-    $errors = [];
+    $errors = []; // Création d'un tableau qui contiendra les erreurs éventuelles
 
     /* Vérifie qu'il y a au moins un acteur */
 
-    $actorFound = false;
+    $actorFound = false; // Variable servant à savoir si un acteur valide a été trouvé
 
-    foreach ($_POST['actor_firstname'] as $key => $firstname) {
+    foreach ($_POST['actor_firstname'] as $key => $firstname) { // Parcourt tous les prénoms d'acteurs saisis dans le formulaire
 
         if (
-            !empty(trim($firstname))
-            && !empty(trim($_POST['actor_lastname'][$key]))
+            !empty(trim($firstname)) // Vérifie que le prénom n'est pas vide
+            && !empty(trim($_POST['actor_lastname'][$key])) // et que le nom correspondant n'est pas vide
         ) {
-            $actorFound = true;
-            break;
+            $actorFound = true; // Un acteur valide a été trouvé
+            break; // On quitte la boucle inutile de continuer
         }
     }
 
-    if (!$actorFound) {
-        $errors[] = "Le film doit avoir au moins un acteur.";
+    if (!$actorFound) {  // Si aucun acteur valide n'a été trouvé
+        $errors[] = "The Movie must have one actor at least!"; // Ajoute un message d'erreur au tableau
     }
 
 
@@ -89,17 +105,17 @@ if (isset($_POST['createMovie'])) {
     }
 
     if (!$directorFound) {
-        $errors[] = "Le film doit avoir au moins un réalisateur.";
+        $errors[] = "The Movie must have one director at least!.";
     }
 
 
     /* S'il y a des erreurs on les affiche */
 
-    if (!empty($errors)) {
+    if (!empty($errors)) { // Vérifie si le tableau d'erreurs contient au moins une erreur
 
-        foreach ($errors as $error) {
+        foreach ($errors as $error) { // Parcourt toutes les erreurs
 
-            echo "<p style='color:red;'>$error</p>";
+            echo "<p style='color:red;'>$error</p>"; // Affiche l'erreur en rouge
         }
     } else {
 
@@ -107,24 +123,24 @@ if (isset($_POST['createMovie'])) {
          *                     UPLOAD DU POSTER                       *
          **************************************************************/
 
-        $posterName = '';
+        $posterName = '';   // Variable qui contiendra le nom du fichier image
 
-        if (isset($_FILES['poster']) && $_FILES['poster']['error'] === 0) {
-            $extension = strtolower(
-                pathinfo(
-                    $_FILES['poster']['name'],
-                    PATHINFO_EXTENSION
+        if (isset($_FILES['poster']) && $_FILES['poster']['error'] === 0) { // Vérifie qu'un fichier a bien été envoyé sans erreur
+            $extension = strtolower(  // Récupère l'extension du fichier et la convertit en minuscules
+                pathinfo( // pathinfo permet de récupérer les informations du fichier
+                    $_FILES['poster']['name'], // Nom du fichier envoyé
+                    PATHINFO_EXTENSION // On demande uniquement l'extension
                 )
             );
 
-            if ($extension !== 'jpg' && $extension !== 'jpeg') {
-                $errors[] = "Le poster doit être un fichier JPG.";
-            } else {
-                $posterName = uniqid('poster_') . '.' . $extension;
+            if ($extension !== 'jpg' && $extension !== 'jpeg') { // Vérifie que l'image est un JPG ou JPEG
+                $errors[] = "Le poster doit être un fichier JPG."; // Ajoute une erreur
+            } else { // Si l'extension est autorisée
+                $posterName = uniqid('poster_') . '.' . $extension; // Génère un nom unique pour éviter les doublons
 
-                move_uploaded_file(
-                    $_FILES['poster']['tmp_name'],
-                    __DIR__ . '/posters/' . $posterName
+                move_uploaded_file( // Déplace le fichier temporaire vers le dossier posters
+                    $_FILES['poster']['tmp_name'], // Fichier temporaire créé par PHP
+                    __DIR__ . '/database/posters/' . $posterName // Chemin de destination final
                 );
             }
         }
@@ -138,8 +154,12 @@ if (isset($_POST['createMovie'])) {
              *                    INSERTION DU FILM                       *
              **************************************************************/
 
-            $requestMovie = $pdo->prepare("
-        INSERT INTO movie
+        // Prépare une requête SQL d'insertion dans la table movie
+        // La requête est préparée à l'avance pour sécuriser les données
+        // envoyées par l'utilisateur contre les injections SQL
+
+            $requestMovie = $pdo->prepare(" 
+        INSERT INTO movie 
         (
             title,
             synopsis,
@@ -161,13 +181,40 @@ if (isset($_POST['createMovie'])) {
         )
     ");
 
-            $requestMovie->execute([
-                $_POST['title'],
-                $_POST['synopsis'],
-                $_POST['release_date'],
-                $_POST['duration'],
-                $_POST['price'],
-                $posterName
+    //  -- Insertion d'une nouvelle ligne dans la table movie
+    //         INSERT INTO movie
+
+    //         -- Colonnes qui vont recevoir des valeurs
+    //         (
+    //             title,
+    //             synopsis,
+    //             release_date,
+    //             duration,
+    //             price,
+    //             last_modification,
+    //             poster
+    //         )
+
+    //         -- Début des valeurs à insérer
+    //         VALUES
+    //         (
+    //             ?,      -- titre du film
+    //             ?,      -- synopsis
+    //             ?,      -- date de sortie
+    //             ?,      -- durée
+    //             ?,      -- prix
+    //             NOW(),  -- date et heure actuelles
+    //             ?       -- nom du poster
+    //         )
+    //     ");
+
+            $requestMovie->execute([    // Exécute la requête préparée
+                $_POST['title'],        // Valeur du champ titre saisie dans le formulaire
+                $_POST['synopsis'],     // Valeur du synopsis saisie dans le formulaire
+                $_POST['release_date'], // Date de sortie du film
+                $_POST['duration'],     // Durée du film
+                $_POST['price'],        // Prix du film
+                $posterName             // Nom du fichier image généré lors de l'upload
             ]);
 
 
@@ -182,36 +229,42 @@ if (isset($_POST['createMovie'])) {
              **************************************************************/
 
 
-            foreach ($_POST['actor_firstname'] as $key => $firstname) {
+            foreach ($_POST['actor_firstname'] as $key => $firstname) { // Parcourt tous les acteurs saisis dans le formulaire
 
-                $lastname = $_POST['actor_lastname'][$key];
-                $birthdate = $_POST['actor_birthdate'][$key];
+                $lastname = $_POST['actor_lastname'][$key]; // Récupère le nom correspondant à l'index actuel
+                $birthdate = $_POST['actor_birthdate'][$key]; // Récupère la date de naissance correspondante
 
-                if (empty($firstname) || empty($lastname)) {
-                    continue;
+                if (empty($firstname) || empty($lastname)) { // Si le prénom ou le nom est vide
+                    continue; // on passe directement à l'acteur suivant
                 }
 
                 /* Vérifie si l'acteur existe déjà */
 
-                $checkActor = $pdo->prepare("
+                $checkActor = $pdo->prepare(" 
             SELECT id_actor
             FROM actor
             WHERE firstname = ?
             AND lastname = ?
         ");
+            // $checkActor = $pdo->prepare(" -------Préparation d'une requête de recherche
+            //     SELECT id_actor------------------On récupère seulement l'id de l'acteur
+            //     FROM actor-----------------------Dans la table actor
+            //     WHERE firstname = ?--------------Si prénom et nom correspondent
+            //     AND lastname = ?
+            // ");
 
-                $checkActor->execute([
-                    $firstname,
+                $checkActor->execute([ // Exécution de la recherche
+                    $firstname,        
                     $lastname
                 ]);
 
-                $actor = $checkActor->fetch();
+                $actor = $checkActor->fetch(); // Récupère le résultat trouvé
 
 
                 /* Si l'acteur n'existe pas, on l'insère dans la table actor */
 
                 if (!$actor) {
-
+                    // Préparation de l'insertion du nouvel acteur
                     $insertActor = $pdo->prepare("
                 INSERT INTO actor
                 (
@@ -226,27 +279,27 @@ if (isset($_POST['createMovie'])) {
                     ?
                 )
             ");
-
+                    // Exécute l'insertion
                     $insertActor->execute([
                         $firstname,
                         $lastname,
                         $birthdate
                     ]);
-
+                    // Récupère l'id du nouvel acteur
                     $idActor = $pdo->lastInsertId();
-                } else {
-                    $idActor = $actor['id_actor'];
+                } else { // Sinon il existe déjà
+                    $idActor = $actor['id_actor']; // On récupère son id existant
                 }
 
 
                 /* Liaison film / acteur */
-
+                // Prépare l'insertion dans la table de liaison play
                 $linkActor = $pdo->prepare("
             INSERT INTO play
             VALUES
             (?,?)
         ");
-
+                // Crée la liaison entre le film et l'acteur
                 $linkActor->execute([
                     $idMovie,
                     $idActor
@@ -360,8 +413,16 @@ if (isset($_POST['createMovie'])) {
 
     <h1>Créer un film</h1>
 
-    <form method="POST" enctype="multipart/form-data">
+    <form method="POST" enctype="multipart/form-data"> 
+        <!--
+        Formulaire d'ajout de film
 
+        method="POST"
+        => les données seront envoyées dans $_POST côté PHP
+
+        enctype="multipart/form-data"
+        => obligatoire pour pouvoir envoyer un fichier (poster)
+    -->
 
         <!--Movie-->
         <p class="form_section">Movie</p>
@@ -381,6 +442,14 @@ if (isset($_POST['createMovie'])) {
 
         <!--Actors-->
         <p class="form_section">Actors</p>
+        <!--
+            Conteneur dans lequel les acteurs seront ajoutés dynamiquement
+            via JavaScript. On garde javascript ici pour ne pas que l'utilisateur 
+            du site doive recharger la page à chaque ajout d'acteur.
+            On reste du côté utilisateur le temps de la saisie. 
+            Si on le fait en php, les données doivent être envoyée au serveur 
+            puis une requete refaite par l'utilisateur c'est un enfer à l'usage.
+        -->
 
         <div id="actors">
             <div>
@@ -395,6 +464,11 @@ if (isset($_POST['createMovie'])) {
         </div>
 
         <button type="button" onclick="addActor()">
+        <!--
+            Bouton d'envoi du formulaire
+            Son nom permettra le test :
+            if(isset($_POST['createMovie']))
+        -->
             Add an Actor
         </button>
 
@@ -422,24 +496,17 @@ if (isset($_POST['createMovie'])) {
         <!--Categories-->
         <p class="form_section">Categories</p>
 
-        <?php for ($i = 1; $i <= 3; $i++): ?>
+        <?php for ($i = 1; $i <= 3; $i++): ?> <!--Affiche 3 listes déroulantes de catégories-->
 
-            <select name="categories[]">
-
+            <select name="categories[]"> <!--categories[] => plusieurs catégories seront envoyées dans $_POST['categories']-->
                 <?php foreach ($categories as $category): ?>
-
                     <option value="<?= $category['id_category'] ?>">
-
-                        <?= $category['name'] ?>
-
+                        <?= $category['name'] ?> <!-- Nom affiché dans la liste -->
                     </option>
-
-                <?php endforeach; ?>
-
+                <?php endforeach; ?> <!--ferme la boucle foreach $categories as $category-->
             </select>
 
-
-        <?php endfor; ?>
+        <?php endfor; ?> <!--ferme la boucle for $i-->
 
         <input type="submit" name="createMovie" value="Create a Film">
 
@@ -473,9 +540,10 @@ if (isset($_POST['createMovie'])) {
 
     <script>
         function addActor() {
-            let div = document.createElement("div");
+            let div = document.createElement("div"); // Création d'une balise div
 
-            div.innerHTML = `
+            // Contenu HTML injecté dans la div
+            div.innerHTML = ` 
         
         <input type="text"
                name="actor_firstname[]"
@@ -490,9 +558,14 @@ if (isset($_POST['createMovie'])) {
                name="actor_birthdate[]">
     `;
 
-            document
-                .getElementById("actors")
+            document  // Ajoute cette nouvelle div à la liste des acteurs
+                .getElementById("actors") 
+                //Cette méthode cherche et sélectionne dans la page 
+                //l'élément HTML qui possède l'attribut id="actors"
                 .appendChild(div);
+                //Cette méthode prend l'élément stocké dans la variable div 
+                // (créé avec document.createElement("div")) 
+                // et l'ajoute tout à la fin, à l'intérieur de l'élément "actors".
         }
 
 
