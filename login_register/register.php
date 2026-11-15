@@ -61,7 +61,7 @@
         }
 
         //street
-        if (!preg_match('/^[0-9]+\s+[a-zA-ZÀ-ÿ0-9\s\'\-.,]{3,}$/u', $street)) {
+        if (!empty($street) && !preg_match('/^[0-9]+\s+[a-zA-ZÀ-ÿ0-9\s\'\-.,]{3,}$/u', $street)) {
             $street_error = "Wrong input format. Street needs to start with a number followed by the street name (e.g. '1 Wood street').";
         }
         if (!empty($zipcode) || !empty($city) || !empty($street)) {
@@ -71,7 +71,7 @@
         }
 
         //Insertion dans la base de donnée
-        if($email_error==="" && $password_error==="" && $username_error==="" && $street_error===""){
+        if($email_error==="" && $password_error==="" && $username_error===""){
             //Ces lignes font en sorte d'éviter la faille de sécurité liée à un input malveillant comme " ' || '1'==1" 
             //On vérifie d'abord si l'email ou l'username n'est pas déjà renseigné dans la base de données
             $user_check_request = $pdo->prepare("SELECT email, username FROM user WHERE email = :email OR username = :username LIMIT 1");

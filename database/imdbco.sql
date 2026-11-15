@@ -47,7 +47,7 @@ CREATE TABLE category(
 
 CREATE TABLE user(
    email VARCHAR(50) NOT NULL,
-   password VARCHAR(50),
+   password VARCHAR(255),
    username VARCHAR(50) NOT NULL,
    firstname VARCHAR(50),
    lastname VARCHAR(50),
