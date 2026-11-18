@@ -1,0 +1,15 @@
+.valide{
+    color: green;
+}
+ 
+.invalide{
+    color: red;
+}
+ 
+.invalide::before{
+    content: "❌ ";
+}
+ 
+.valide::before{
+    content: "✅ ";
+}
