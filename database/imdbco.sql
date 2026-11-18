@@ -47,7 +47,8 @@ CREATE TABLE category(
 
 CREATE TABLE user(
    email VARCHAR(50) NOT NULL,
-   password VARCHAR(50),
+   password VARCHAR(255),
+   username VARCHAR(50) NOT NULL,
    firstname VARCHAR(50),
    lastname VARCHAR(50),
    birth_date DATE,
@@ -61,7 +62,7 @@ CREATE TABLE purchase(
    date_purchase DATETIME,
    email VARCHAR(50) NOT NULL,
    PRIMARY KEY(id_purchase),
-   FOREIGN KEY(email) REFERENCES user_(email)
+   FOREIGN KEY(email) REFERENCES user(email)
 );
 
 CREATE TABLE realise(
@@ -92,7 +93,7 @@ CREATE TABLE cart(
    email VARCHAR(50) NOT NULL,
    id_movie INT UNSIGNED,
    PRIMARY KEY(email, id_movie),
-   FOREIGN KEY(email) REFERENCES user_(email),
+   FOREIGN KEY(email) REFERENCES user(email),
    FOREIGN KEY(id_movie) REFERENCES movie(id_movie)
 );
 
@@ -107,5 +108,5 @@ CREATE TABLE is_in_purchase(
 /*insert*/
 
 INSERT INTO category(name)
-VALUES(('Action'),('Drama'),('Comedy'),('Crime'),('Adventure'),('Fantasy'),('Science fiction'),('Thriller'),('Horror'),('Animation'),('Romance'),('Mystery'),('War'),('Biography'),('Documentary'));
+VALUES('Action'),('Drama'),('Comedy'),('Crime'),('Adventure'),('Fantasy'),('Science fiction'),('Thriller'),('Horror'),('Animation'),('Romance'),('Mystery'),('War'),('Biography'),('Documentary');
 
