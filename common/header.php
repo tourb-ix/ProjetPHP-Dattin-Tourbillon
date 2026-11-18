@@ -24,10 +24,15 @@
                     <a href="/category/category.php">Categories</a>
                 </div>
                 <div id="account_links">
-                    <a href="/login_register/register.php">Register</a>
-                    <a href="/login_register/login.php">Login</a>
-                    <a href="/profil/profil.php">
-                        <img id="avatar_profil" src="/profil/avatar/avatar_neutre_2.png" alt="Photo de profil neutre grise"/>
-                    </a>
+                    <!--Permet d'adapter l'affichage selon si un utilisateur est connecté ou non-->
+                    <?php if (isset($_SESSION['email'])): ?>
+                        <a href="/logout.php">Logout</a>
+                        <a href="/profil/profil.php">
+                            <img id="avatar_profil" src="/profil/avatar/avatar_neutre_2.png" alt="Photo de profil neutre grise"/>
+                        </a>
+                    <?php else: ?>
+                        <a href="/login_register/register.php">Register</a>
+                        <a href="/login_register/login.php">Login</a>       
+                    <?php endif; ?>
                 </div>    
             </header>
