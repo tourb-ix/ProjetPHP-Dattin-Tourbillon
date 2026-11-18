@@ -56,7 +56,7 @@
         }
 
         //username
-        if($email===''){
+        if($username===''){
             $username_error="Username required.";
         }
 
@@ -239,6 +239,8 @@
 
         <label for="birth_date">Date of birth</label>
         <input type="date" id="birth_date" name="birth_date" placeholder="dd/mm/yyyy or dd-mm-yyyy" value="<?php echo htmlspecialchars((string)$birth_date); ?>"/>
+
+<!--address-->
 
         <p class="form_section">Address</p>
 
