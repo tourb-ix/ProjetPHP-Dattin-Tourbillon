@@ -483,7 +483,11 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
                      *                        CATEGORIES                          * 
                      **************************************************************/
 
-                    foreach ($_POST['categories'] as $idCategory) {
+                    foreach (array_unique($_POST['categories']) as $idCategory) {
+
+                        if (empty($idCategory)) {
+                        continue;
+                        }
 
                         $requestCategory = $pdo->prepare("
                     INSERT INTO is_in_category
@@ -508,7 +512,7 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
                     // On ne montre pas l'erreur réelle pour éviter de révéler
                     // des informations sur la structure du site ou de la base
                 } // fin du catch
-                
+
             } // fin du else : aucune erreur doublon
 
         } // fin du else : aucune erreur poster
@@ -521,7 +525,7 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
 
 <main>
 
-    <h1>Créer un film</h1>
+    <h1>Create Movie</h1>
 
     <form method="POST" enctype="multipart/form-data">
         <!--
@@ -537,13 +541,13 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
         <!--Movie-->
         <p class="form_section">Movie</p>
 
-        <input type="text" name="title" placeholder="Title" required>
+        <input type="text" name="title" placeholder="Movie Title (Version)" required>
 
         <textarea name="synopsis" placeholder="Synopsis"></textarea>
 
-        <input type="date" name="release_date" required>
+        <input type="date" name="release_date" placeholder="Release date" required>
 
-        <input type="time" name="duration" required>
+        <input type="time" name="duration" placeholder="Duration" required>
 
         <input type="number" step="0.01" name="price" placeholder="Price" required>
 
@@ -606,17 +610,28 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
         <!--Categories-->
         <p class="form_section">Categories</p>
 
-        <?php for ($i = 1; $i <= 3; $i++): ?> <!--Affiche 3 listes déroulantes de catégories-->
+        <div id="categories">
 
-            <select name="categories[]"> <!--categories[] => plusieurs catégories seront envoyées dans $_POST['categories']-->
+            <select name="categories[]">
+                
+                <option value="">-- Select a Category --</option>
+
                 <?php foreach ($categories as $category): ?>
+
                     <option value="<?= $category['id_category'] ?>">
-                        <?= $category['name'] ?> <!-- Nom affiché dans la liste -->
+                        <?= $category['name'] ?>
                     </option>
-                <?php endforeach; ?> <!--ferme la boucle foreach $categories as $category-->
+
+                <?php endforeach; ?>
+
             </select>
 
-        <?php endfor; ?> <!--ferme la boucle for $i-->
+        </div>
+
+        <button type="button" onclick="addCategory()">
+            Add a Category
+        </button>
+
 
         <input type="submit" name="createMovie" value="Create a Film">
 
@@ -712,6 +727,31 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
 
             document
                 .getElementById("directors")
+                .appendChild(div);
+        }
+
+        function addCategory() {
+
+            let div = document.createElement("div");
+
+            div.innerHTML = `
+        <select name="categories[]">
+
+            <option value="">-- Select a Category --</option>
+
+            <?php foreach ($categories as $category): ?>
+
+                <option value="<?= $category['id_category'] ?>">
+                    <?= $category['name'] ?>
+                </option>
+
+            <?php endforeach; ?>
+
+        </select>
+    `;
+
+            document
+                .getElementById("categories")
                 .appendChild(div);
         }
     </script>
