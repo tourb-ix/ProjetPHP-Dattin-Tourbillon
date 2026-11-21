@@ -1,0 +1,180 @@
+
+/***************************************************************************
+*                               CARROUSEL                                 *
+****************************************************************************/
+
+.carousel {
+  position: relative; /* position des boutons par rapport au carrousel */
+  width: 90%; /* carrousel occupe 90% de la largeur disponible*/
+  max-width: 1200px; /* empêche le carrousel de devenir trop large */
+  margin: 50px auto; /*centrage horizontal du carrousel et ajout espace vertical */
+  overflow: hidden; /* cache les slides situées en dehors de la zone visible */
+}
+
+.carousel-slides {
+  display: flex;
+  transition: transform 0.6s ease-in-out; /*démarage de transition en douceur*/
+}
+
+
+
+/***************************************************************************
+*                                SLIDES                                   *
+****************************************************************************/
+
+.slide {
+  min-width: 100%; /* slide occupe toute la largeur du carrousel */
+  display: flex;
+  align-items: center;
+  gap: 50px; /* espace entre affiche info */
+  padding: 40px 90px; /* ajoute marge interne pour place boutons */
+  background: rgba(20, 20, 20, 0.9);
+  border: 2px solid #d4af37;
+  border-radius: 15px;
+  box-shadow:
+    0 0 25px rgba(0, 0, 0, 0.8),
+    /* ombre extérieure */ inset 0 0 15px rgba(255, 255, 255, 0.05); /* éclairage intérieur */
+}
+
+
+
+/***************************************************************************
+*                                AFFICHE                                  *
+****************************************************************************/
+
+.slide img {
+  width: 320px; /* largeur fixe de l'affiche */
+  height: 480px; /* hauteur fixe de l'affiche */
+  object-fit: cover; /* adapte l'image sans déformation */
+  border-radius: 10px;
+  border: 3px solid #d4af37;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); /* halo lumineux doré */
+  transition: 0.3s; /* animation fluide */
+}
+
+.slide img:hover {
+  transform: scale(1.02); /* léger zoom */
+}
+
+
+
+/***************************************************************************
+*                          CONTENU DU FILM                                *
+****************************************************************************/
+
+.slide-content {
+  flex: 1; /* occupe tout l'espace disponible */
+  min-width: 0; /* évite bugs d'overflow */
+}
+
+.slide-content h2 {
+  color: #ffd700;
+  font-size: 3rem;
+  margin-bottom: 25px; /* espace sous le titre */
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+.slide-content h2::after {
+  content: ""; /* création d'un élément décoratif */
+  display: block; /* affichage sur sa propre ligne */
+  width: 350px; /* largeur du séparateur */
+  height: 3px; /* épaisseur du séparateur */
+  margin-top: 15px; /* espace après le titre */
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 3px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    #d4af37,
+    #ffd700,
+    #d4af37,
+    transparent
+  );
+}
+
+
+
+/***************************************************************************
+*                                  INFOS                                   *
+****************************************************************************/
+
+.movie-meta {
+  margin-bottom: 35px; /* séparation avec le synopsis */
+  font-size: 1.1rem; /* taille légèrement supérieure au texte standard */
+}
+
+.meta-label {
+  color: #d4af37;
+  font-weight: bold;
+}
+
+.meta-value {
+  color: white;
+}
+
+.year {
+  color: #c8c8c8;
+  font-size: 1.2rem;
+  margin-bottom: 35px;
+}
+
+
+
+/***************************************************************************
+*                              SYNOPSIS                                   *
+****************************************************************************/
+
+.movie-description {
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-left: 4px solid #d4af37;
+  border-radius: 5px;
+}
+
+.movie-description h3 {
+  color: #ffd700;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.synopsis {
+  color: #f0f0f0;
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+
+
+/***************************************************************************
+*                              BOUTONS                                    *
+****************************************************************************/
+
+.carousel-btn {
+  position: absolute;
+  top: 50%; /* centrage vertical */
+  transform: translateY(-50%); /* ajustement du centrage */
+  padding: 12px 20px; /* taille bouton */
+  background: linear-gradient(to bottom, #fff3aa, #d4af37, #8f6b00);
+  color: black;
+  font-weight: bold;
+  font-size: 1.5rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  z-index: 5;
+  transition: 0.3s;
+}
+
+.carousel-btn:hover {
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+  transform: translateY(-50%) scale(1.05); /* léger zoom */
+}
+
+.prev {
+  left: 20px; /* position du bouton précédent */
+}
+
+.next {
+  right: 20px; /* position du bouton suivant */
+}

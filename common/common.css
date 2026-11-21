@@ -96,6 +96,47 @@ header::before {
   height: 50px;
 }
 
+
+
+/***************************************************************************
+*                                 WELCOME                                  *
+****************************************************************************/
+
+.main-title {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 3.5rem;
+    color: #ffd700;
+    text-shadow:    0 0 10px rgba(255,215,0,0.4),
+                    2px 2px 4px black;
+}
+
+.main-title::after {
+    content: "";
+    display: block;
+    width: 300px;
+    height: 3px;
+    margin: 15px auto 0;
+    background:
+        linear-gradient(
+            to right,
+            transparent,
+            #d4af37,
+            transparent
+        );
+}
+
+.welcome-user
+{
+    display: block;
+    margin-top: 15px;
+    font-size: 1.4rem;
+    color: #ffffff;
+    font-weight: normal;
+}
+
+
+
 /***************************************************************************
 *                                 Body                                     *
 ****************************************************************************/
