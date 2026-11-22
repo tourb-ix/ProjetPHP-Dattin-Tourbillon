@@ -1,0 +1,194 @@
+/***************************************************************************
+*                          FILMS DU PANIER                                 *
+****************************************************************************/
+
+.movie_result {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    margin: 20px 0;
+    background: rgba(10,10,10,.85);
+    border: 1px solid #c9a227;
+    border-radius: 10px;
+}
+
+.movie_result img {
+    width: 120px;
+    height: 180px;
+    object-fit: cover;
+}
+
+.movie_result_info {
+    flex: 1;
+}
+
+
+
+/***************************************************************************
+*                             BOUTONS                                      *
+****************************************************************************/
+
+.movie_actions {
+    margin-top: 15px;
+}
+
+.movie_button {
+    text-decoration: none;
+    padding: 10px 15px;
+    background: linear-gradient(
+        to bottom,
+        #fff3aa,
+        #d4af37,
+        #8f6b00
+    );
+    color: black;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.movie_button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(255,215,0,0.6);
+}
+
+
+
+/***************************************************************************
+*                           TOTAL DU PANIER                                *
+****************************************************************************/
+
+.cart_total {
+    width: fit-content;
+    margin: 30px auto;
+    padding: 15px 30px;
+    background: rgba(10,10,10,.85);
+    border: 1px solid #c9a227;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.cart_total h2 {
+    margin: 0;
+    color: #d4af37;
+}
+
+
+
+/***************************************************************************
+*                            BOUTON D'ACHAT                                *
+****************************************************************************/
+
+.purchase_section {
+    text-align: center;
+    margin: 25px 0;
+}
+
+
+
+/***************************************************************************
+*                          TICKET DE CAISSE                                *
+****************************************************************************/
+
+.purchase_ticket {
+    width: 90%;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(30,30,30,.95),
+            rgba(10,10,10,.95)
+        );
+    border: 3px solid #d4af37;
+    border-radius: 15px;
+    box-shadow:
+        0 0 20px rgba(212,175,55,.4),
+        inset 0 0 15px rgba(255,243,170,.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.purchase_ticket::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: linear-gradient(
+        to right,
+        #7a5b00,
+        #fff3aa,
+        #d4af37,
+        #fff3aa,
+        #7a5b00
+    );
+}
+
+
+
+/***************************************************************************
+*                            TITRE DU TICKET                               *
+****************************************************************************/
+
+.ticket_title {
+    color: #ffd700;
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-shadow:
+        0 0 10px rgba(255,215,0,.5),
+        2px 2px 4px black;
+}
+
+.order_number {
+    text-align: center;
+    color: white;
+    margin-bottom: 25px;
+}
+
+
+
+/***************************************************************************
+*                     SEPARATEURS DU TICKET                                *
+****************************************************************************/
+
+.ticket_separator {
+    height: 2px;
+    margin: 20px 0;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #d4af37,
+        transparent
+    );
+}
+
+
+
+/***************************************************************************
+*                             FILMS ACHETES                                *
+****************************************************************************/
+
+.ticket_movie {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px dotted rgba(212,175,55,.4);
+}
+
+
+
+/***************************************************************************
+*                             TOTAL FINAL                                  *
+****************************************************************************/
+
+.ticket_total {
+    text-align: center;
+    font-size: 2rem;
+    color: #ffd700;
+    margin-top: 20px;
+}
