@@ -18,7 +18,6 @@ CREATE TABLE movie(
    release_date DATE,
    duration TIME,
    price DECIMAL(3,2),
-   last_modification DATETIME,
    poster VARCHAR(255),
    PRIMARY KEY(id_movie)
 );
@@ -114,4 +113,3 @@ VALUES('Action'),('Drama'),('Comedy'),('Crime'),('Adventure'),('Fantasy'),('Scie
 
 INSERT INTO user(email,password,username)
 VALUES('administrator@database.com','$2y$10$ZLZMX3sPEuTJysUNvGbl8eRCaS/lch5KbYepmmXQWVlWQI7yum98K','admin')
-
