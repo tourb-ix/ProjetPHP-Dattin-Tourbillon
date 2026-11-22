@@ -13,25 +13,51 @@
         exit;
     }
 
-    $email = "";
-    $login_error = "";
+    $email="";
+    $login_error="";
 
-    if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    //Gestion de blocage du compte en cas de tentatives échouées de connexion
+    $max_attempts = 3;
+    $lockout_duration = 60;
+    $locked=false; //permet de savoir si un compte est bloqué ou non
+    $remaining_time=0;
+
+    if (!isset($_SESSION['count_failure'])) {
+        $_SESSION['count_failure'] = 0;
+    }
+
+    if (isset($_SESSION['lockout_time'])) {
+        if (time() < $_SESSION['lockout_time']) {
+            // Le délai n'est pas encore écoulé
+            $locked=true;
+            $remaining_time=$_SESSION['lockout_time'] - time();
+            $login_error="Too many failed attempts. Please wait {$remaining_time} seconds before trying again.";
+        }
+        else {
+            //Le délai est écoulé
+            unset($_SESSION['lockout_time']);
+            $_SESSION['count_failure'] = 0;
+        }
+    }
+
+    if ($_SERVER["REQUEST_METHOD"] === "POST" && !$locked) {
         $email = trim($_POST['email'] ?? "");
         $password = $_POST['password'] ??  "";
 
         if (empty($email) || empty($password)) {
             $login_error = "Please fill in both email and password.";
-        } else {
+        }
+        else{
             //On cherche si l'email est bien dans la base de données
             $request = $pdo->prepare("SELECT email, username, password FROM user WHERE email = :email LIMIT 1");
             $request->execute(['email' => $email]);
             $user = $request->fetch();
-            print_r($user);
-            echo password_hash($password, PASSWORD_DEFAULT);
+        
             //On vérifie que l'utilisateur existe et que le mot de passe correspond au hash
             if ($user && password_verify($password, $user['password'])) {
-                
+                //On nettoie le compteur et on commence la connexion
+                unset($_SESSION['login_attempts'], $_SESSION['lockout_time']);
+
                 // Sécurité : régénère l'ID de session pour éviter le vol de session
                 session_regenerate_id(true);
 
@@ -44,8 +70,18 @@
                 exit;
             }
             else {
-                //Message vague pour éviter qu'une personne malveillante ait des informations sur le fonctionnement de la page ou ed la base de données
-                $login_error = "Invalid email or password.";
+                
+                //Augmentation du compteur
+                $_SESSION['count_failure']++;
+                if ($_SESSION['count_failure'] >= $max_attempts) {
+                    // Seuil atteint : on déclenche le timeout
+                    $_SESSION['lockout_time'] = time() + $lockout_duration;
+                    $is_locked = true;
+                    $login_error = "Too many failed attempts. Please wait {$lockout_duration} seconds before trying again.";
+                } else {
+                    //Message vague pour éviter qu'une personne malveillante ait des informations sur le fonctionnement de la page ou ed la base de données
+                    $login_error = "Invalid email or password.";
+                }
             }
         }
     }
