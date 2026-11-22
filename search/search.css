@@ -1,0 +1,213 @@
+/* ========================================= */
+/* SEARCH FORM                               */
+/* ========================================= */
+
+.search_form {
+
+    width: 95%;
+
+    max-width: 1400px;
+
+    margin: 30px auto;
+
+    padding: 15px;
+
+    background: rgba(10,10,10,.85);
+
+    border: 2px solid #c9a227;
+
+    border-radius: 10px;
+
+    display: flex;
+
+    flex-direction: row;
+
+    justify-content: space-between;
+
+    align-items: stretch;
+
+    gap: 10px;
+}
+
+.search_form input,
+.search_form select {
+
+    flex: 1;
+
+    min-width: 120px;
+
+    height: 48px;
+
+    margin: 0;
+
+    padding: 0 15px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #c9a227;
+
+    border-radius: 5px;
+
+    background: #111;
+
+    color: white;
+
+    font-size: 1rem;
+
+    vertical-align: middle;
+}
+
+.search_form select {
+
+    padding-right: 35px;
+}
+
+.search_form button {
+
+    margin-top: 0;
+
+    padding: 15px;
+
+    background: linear-gradient(
+        to bottom,
+        #fff3aa,
+        #d4af37,
+        #8f6b00
+    );
+
+    color: black;
+
+    font-weight: bold;
+
+    font-size: 1.1rem;
+
+    border: none;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.search_form button:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+/* ========================================= */
+/* RESULTS                                   */
+/* ========================================= */
+
+.results_section {
+
+    width: 90%;
+
+    margin: 40px auto;
+}
+
+.results_section h2 {
+
+    color: #c9a227;
+}
+
+/* ========================================= */
+/* MOVIES                                    */
+/* ========================================= */
+
+.search_results {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+.movie_result {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 15px;
+
+    background: rgba(10,10,10,.85);
+
+    border: 1px solid #c9a227;
+
+    border-radius: 8px;
+}
+
+.movie_result_poster img {
+
+    width: 90px;
+
+    height: 130px;
+
+    object-fit: cover;
+}
+
+.movie_result_info {
+
+    flex: 1;
+}
+
+.movie_result_info h3 {
+
+    margin: 0 0 8px 0;
+}
+
+.movie_result_info h3 a {
+
+    color: #c9a227;
+
+    text-decoration: none;
+}
+
+.movie_result_info p {
+
+    margin: 0;
+}
+
+.movie_actions {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+.movie_button {
+
+    text-decoration: none;
+
+    padding: 10px 15px;
+
+    background: linear-gradient(
+        to bottom,
+        #fff3aa,
+        #d4af37,
+        #8f6b00
+    );
+
+    color: black;
+
+    font-weight: bold;
+
+    border-radius: 8px;
+
+    transition: 0.3s;
+}
+
+.movie_button:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 0 15px rgba(255,215,0,0.6);
+}

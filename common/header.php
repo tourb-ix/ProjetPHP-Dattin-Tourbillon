@@ -22,6 +22,7 @@
                     <a href="/homepage/homepage.php">Home</a>
                     <a href="/search/search.php">Search</a>
                     <a href="/category/category.php">Categories</a>
+                    <a href="../cart/cart.php">Cart</a>
                 </div>
                 <div id="account_links">
                     <!--Permet d'adapter l'affichage selon si un utilisateur est connecté ou non-->
