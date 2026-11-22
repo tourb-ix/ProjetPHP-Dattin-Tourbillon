@@ -1,7 +1,7 @@
 <?php
 session_start();
 $links_css = ['/homepage/homepage.css', '/common/common.css'];
-$links_js = ['/homepage/homepage.js'];
+$links_js = ['/homepage/homepage.js', '/common/common.js'];
 require_once __DIR__ . '/../config.php';
 include ROOT_PATH . '/common/header.php';
 
@@ -44,9 +44,10 @@ $movies = $requestMovies->fetchAll(PDO::FETCH_ASSOC); // récupère les 5 films 
 
     <h1 class="main-title">
         Welcome to IMDBCO
-        <?php if (!empty($_SESSION['user'])): ?>
+        
+        <?php if (!empty($_SESSION['username'])): ?>
             <span class="welcome-user">
-                <?= htmlspecialchars($_SESSION['user']['nickname']) ?>
+                <?= htmlspecialchars($_SESSION['username']) ?>
             </span>
         <?php endif; ?>
     </h1>

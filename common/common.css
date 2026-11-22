@@ -13,7 +13,11 @@
 ****************************************************************************/
 
 header {
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transition: transform 0.3s ease;
   z-index: 1;
   display: flex;
   align-items: center;
@@ -66,6 +70,11 @@ header::before {
   box-shadow:
     0 1px 2px rgba(255, 255, 255, 0.5),
     0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+.header-hidden {
+
+    transform: translateY(-100%);
 }
 
 #logo_site {
@@ -143,7 +152,9 @@ header::before {
 
 body {
   position: relative;
-  /* background-color: rgb(53, 53, 53); */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background:
     radial-gradient(
       ellipse at center,
@@ -156,13 +167,10 @@ body {
   background-position: center;
   background-attachment: fixed;
   background-repeat: no-repeat;
-
   color: #ddcb64;
-
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-
   color: #ddcb64;
   text-decoration: none;
   font-weight: bold;
@@ -174,7 +182,6 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-
   background: radial-gradient(
     ellipse at center,
     transparent 40%,
@@ -187,11 +194,11 @@ body::before {
 ****************************************************************************/
 
 main {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-
-  padding: 50px 20px;
+  padding: 180px 20px 50px 20px;
 }
 
 h2 {
@@ -206,18 +213,13 @@ h2 {
 form {
   width: 100%;
   max-width: 800px;
-
   display: flex;
   flex-direction: column;
   gap: 12px;
-
   padding: 30px;
-
   background: rgba(20, 20, 20, 0.9);
-
   border: 2px solid #d4af37;
   border-radius: 15px;
-
   box-shadow:
     0 0 20px rgba(0, 0, 0, 0.7),
     inset 0 0 10px rgba(255, 255, 255, 0.05);
@@ -225,26 +227,20 @@ form {
 
 .form_section {
   margin-top: 15px;
-
   color: #ffd700;
   font-size: 1.2rem;
   font-weight: bold;
-
   border-bottom: 1px solid #d4af37;
   padding-bottom: 5px;
 }
 
 input {
   padding: 12px;
-
   border: 2px solid #8b6914;
   border-radius: 8px;
-
   background: #2a2a2a;
   color: white;
-
   font-size: 1rem;
-
   transition: 0.3s;
 }
 
@@ -282,69 +278,49 @@ button,
 input[type="submit"] {
   margin-top: 20px;
   padding: 15px;
-
   background: linear-gradient(to bottom, #fff3aa, #d4af37, #8f6b00);
-
   color: black;
   font-weight: bold;
   font-size: 1.1rem;
-
   border: none;
   border-radius: 10px;
-
   cursor: pointer;
-
   transition: 0.3s;
 }
 
 button:hover {
   transform: translateY(-2px);
-
   box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
 }
 
 textarea {
   width: 100%;
   min-height: 150px;
-
   padding: 12px;
-
   border: 2px solid #8b6914;
   border-radius: 8px;
-
   background: #2a2a2a;
   color: white;
-
   font-size: 1rem;
-
   resize: vertical;
-
   transition: 0.3s;
 }
 
 textarea:focus {
   outline: none;
-
   border-color: #ffd700;
-
   box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
 }
 
 select {
   width: 100%;
-
   padding: 12px;
-
   border: 2px solid #8b6914;
   border-radius: 8px;
-
   background: #2a2a2a;
   color: white;
-
   font-size: 1rem;
-
   cursor: pointer;
-
   transition: 0.3s;
 }
 

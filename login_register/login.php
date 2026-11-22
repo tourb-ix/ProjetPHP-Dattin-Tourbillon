@@ -3,6 +3,7 @@
     session_start();
 
     $links_css=['/login_register/login_register.css'];
+    $links_js=['/common/common.js'];
     require_once __DIR__.'/../config.php';
     include ROOT_PATH.'/common/header.php';
     require_once ROOT_PATH.'/database/database.php';

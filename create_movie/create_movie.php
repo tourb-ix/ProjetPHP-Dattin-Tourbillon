@@ -3,7 +3,7 @@ session_start();
 require_once __DIR__ . '/../config.php';
 include ROOT_PATH . '/common/header.php';
 $links_css=['/create_movie/create_movie.css', '/common/common.css'];
-$links_js=['/create_movie/create_movie.js'];
+$links_js=['/create_movie/create_movie.js', '/common/common.js'];
 
 
 
@@ -47,6 +47,13 @@ $categories = $pdo->query("
 //     ORDER BY name-------------------Trie les catégories par ordre alphabétique sur le nom
 // ")----------------------------------Exécute la requête SQL
 // ->fetchAll(PDO::FETCH_ASSOC);-------Récupère tous les résultats sous forme d'un tableau associatif
+
+// Liste des titres existants pour l'auto-complétion
+$moviesList = $pdo->query("
+    SELECT title
+    FROM movie
+    ORDER BY title
+")->fetchAll(PDO::FETCH_ASSOC);
 
 // Liste des acteurs existants pour l'auto-complétion
 $actors = $pdo->query("
@@ -542,7 +549,7 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
         <!--Movie-->
         <p class="form_section">Movie</p>
 
-        <input type="text" name="title" placeholder="Movie Title (Version)" required>
+        <input type="text" name="title" list="moviesList" placeholder="Movie" value="<?= htmlspecialchars($_GET['title'] ?? '') ?>">
 
         <textarea name="synopsis" placeholder="Synopsis"></textarea>
 
@@ -640,6 +647,16 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
 
 
     <!--AUTO-COMPLETION-->
+
+    <datalist id="moviesList">
+
+    <?php foreach ($moviesList as $movieTitle): ?>
+
+        <option value="<?= htmlspecialchars($movieTitle['title']) ?>">
+
+    <?php endforeach; ?>
+
+</datalist>
 
     <datalist id="actorsList">
 
