@@ -5,7 +5,11 @@ include ROOT_PATH . '/common/header.php';
 $links_css=['/create_movie/create_movie.css', '/common/common.css'];
 $links_js=['/create_movie/create_movie.js', '/common/common.js'];
 
-
+//Redireection si l'utilisateur n'est pas l'administrateur
+if ($_SESSION['email']!=='administrator@database.com') {
+    header("Location: ../homepage/homepage.php");
+    exit;
+}
 
 /******************************************************************
  *               CONNEXION A LA BASE DE DONNEES                   *

@@ -291,6 +291,10 @@
             <hr>
 
             <a href="profile.php?action=modify" class="btn">Modify</a>
+
+            <?php if ($_SESSION['email']==='administrator@database.com'): ?>
+                <a href="../create_movie/create_movie.php" class="btn">Add a movie</a>
+            <?php endif; ?>
         </div>
     <?php endif; ?>
     </form>

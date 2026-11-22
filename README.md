@@ -22,3 +22,6 @@ Les règles du projet :
             - street
 
 Le fichier config.php créer une constante à utiliser partout pour uniformiser les chemins entre les fichiers
+
+email admin : administrator@database.com
+mdp admin : Jongleur765!
