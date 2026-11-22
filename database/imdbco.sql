@@ -110,3 +110,8 @@ CREATE TABLE is_in_purchase(
 INSERT INTO category(name)
 VALUES('Action'),('Drama'),('Comedy'),('Crime'),('Adventure'),('Fantasy'),('Science fiction'),('Thriller'),('Horror'),('Animation'),('Romance'),('Mystery'),('War'),('Biography'),('Documentary');
 
+/*insertion d'un compte administrateur*/
+
+INSERT INTO user(email,password,username)
+VALUES('administrator@database.com','$2y$10$ZLZMX3sPEuTJysUNvGbl8eRCaS/lch5KbYepmmXQWVlWQI7yum98K','admin')
+

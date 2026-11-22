@@ -5,7 +5,7 @@
                     <li><a href="/homepage/homepage.php">Home</a></li>
                     <li><a href="/search/search.php">Search</a></li>
                     <li><a href="/category/category.php">Categories</a></li>
-                    <li><a href="/profil/profil.php">Profile</a></li>
+                    <li><a href="/profile/profile.php">Profile</a></li>
                     <li><a href="/login_register/register.php">Register</a></li>
                     <li><a href="/login_register/login.php">Login</a></li>
                 </ul>
@@ -55,7 +55,7 @@
 
             
             <section class="footer_bloc">
-                <h3>Cresdits</h3>
+                <h3>Credits</h3>
                 <ul>
                     <li>Devlopment : Théo et JB</li>
                     <li>Design : Théo et JB</li>

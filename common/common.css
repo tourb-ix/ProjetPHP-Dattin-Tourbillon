@@ -105,6 +105,13 @@ header::before {
   height: 50px;
 }
 
+#profile{
+  display:flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
 
 
 /***************************************************************************
@@ -210,7 +217,7 @@ h2 {
   color: #ffd700;
 }
 
-form {
+form, .profile_info {
   width: 100%;
   max-width: 800px;
   display: flex;
@@ -275,7 +282,7 @@ input:user-invalid {
 }
 
 button,
-input[type="submit"] {
+input[type="submit"]{
   margin-top: 20px;
   padding: 15px;
   background: linear-gradient(to bottom, #fff3aa, #d4af37, #8f6b00);

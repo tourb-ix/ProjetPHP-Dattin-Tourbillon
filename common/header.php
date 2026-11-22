@@ -28,8 +28,9 @@
                     <!--Permet d'adapter l'affichage selon si un utilisateur est connecté ou non-->
                     <?php if (isset($_SESSION['email'])): ?>
                         <a href="/logout.php">Logout</a>
-                        <a href="/profil/profil.php">
-                            <img id="avatar_profil" src="/profil/avatar/avatar_neutre_2.png" alt="Photo de profil neutre grise"/>
+                        <a id="profile" href="/profile/profile.php"> 
+                            <img id="avatar_profil" src="/profile/avatar/avatar_neutre_2.png" alt="Photo de profil neutre grise"/>
+                            <p><?= htmlspecialchars($_SESSION['username']) ?></p>
                         </a>
                     <?php else: ?>
                         <a href="/login_register/register.php">Register</a>
