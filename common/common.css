@@ -41,9 +41,14 @@ header {
     text-decoration: none;
     font-weight: bold;
     text-shadow: 2px 2px 4px black;
+    transition: all .25s ease;
   }
   a:hover {
-    color: white;
+    color:#fff6c7;
+    text-shadow:
+        0 0 8px #ffd700,
+        0 0 15px #ffd700,
+        2px 2px 4px black;
   }
 }
 
@@ -78,40 +83,57 @@ header::before {
 }
 
 #logo_site {
-  width: 100px;
-  height: 100px;
+  width: 80px;
+  height: 80px;
 }
 
 #account_links {
   display: flex;
   align-items: center;
+  gap: 25px;
+  margin-left: 40px;
+  border-left:2px solid rgba(212,175,55,.5);
+  padding-left:25px;
 }
   
 #links_pages{
-    display:flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-grow : 1;
-    margin-left: 10%;
-    margin-right: 10%;
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  gap : 40px;
+  margin-left: 40px;
+  flex-grow: 1;
+}
+
+#links_pages a {
+  font-size: 1.35rem;
+  padding:10px 15px;
+  border-radius:8px;
+  transition:.3s;
 }
 
 #account_links a {
-  padding: 5px;
+  font-size: 1.35rem;
+  display:flex;
+  align-items:center;
+  gap:20px;
+
 }
 
 #avatar_profil {
-  width: 50px;
-  height: 50px;
+  width: 40px;
+  height: 40px;
 }
 
 #profile{
   display:flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
+  gap: 10px;
 }
 
+#profile p {
+    margin: 0;
+}
 
 
 /***************************************************************************
@@ -253,9 +275,7 @@ input {
 
 input:focus {
   outline: none;
-
   border-color: #ffd700;
-
   box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
 }
 

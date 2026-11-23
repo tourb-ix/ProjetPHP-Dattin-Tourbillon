@@ -1,9 +1,12 @@
-//Ajouter plusieurs acteurs et ou réalisateurs
+/**************************************************************
+*  fonctions pour ajout plusieurs acteurs et ou réalisateurs  * 
+**************************************************************/
+
 
 function addActor() {
-  let div = document.createElement("div"); // Création d'une balise div
+  let div = document.createElement("div"); //création d'une balise div
 
-  // Contenu HTML injecté dans la div
+  // le contenu HTML est injecté dans la div
   div.innerHTML = ` 
         
         <input type="text"
@@ -19,14 +22,13 @@ function addActor() {
                name="actor_birthdate[]">
     `;
 
-  document // Ajoute cette nouvelle div à la liste des acteurs
+  document // ajoute la nouvelle div à la liste des acteurs
     .getElementById("actors")
-    //Cette méthode cherche et sélectionne dans la page
-    //l'élément HTML qui possède l'attribut id="actors"
-    .appendChild(div);
-  //Cette méthode prend l'élément stocké dans la variable div
+    .appendChild(div);//On cherche et sélectionne dans la page
+                      //l'élément HTML qui possède l'attribut id="actors"
+  // on prend l'élément stocké dans la variable div
   // (créé avec document.createElement("div"))
-  // et l'ajoute tout à la fin, à l'intérieur de l'élément "actors".
+  // et on l'ajoute tout à la fin, à l'intérieur de l'élément "actors".
 }
 
 function addDirector() {
@@ -34,7 +36,6 @@ function addDirector() {
 
   div.innerHTML = `
         
-
         <input type="text"
                name="director_firstname[]"
                list="directorsList"
@@ -51,24 +52,23 @@ function addDirector() {
   document.getElementById("directors").appendChild(div);
 }
 
-function addCategory() {
-  let div = document.createElement("div");
 
-  div.innerHTML = `
-        <select name="categories[]">
+/*************************************************************
+*             Fonction pour ajout de catégories              * 
+**************************************************************/
+function addCategory() {  // Fonction appelée quand on clique sur le bouton "Ajouter une catégorie"
 
-            <option value="">-- Select a Category --</option>
-
-            <?php foreach ($categories as $category): ?>
-
-                <option value="<?= $category['id_category'] ?>">
-                    <?= $category['name'] ?>
-                </option>
-
-            <?php endforeach; ?>
-
-        </select>
-    `;
-
-  document.getElementById("categories").appendChild(div);
+    const firstSelect = document.querySelector('#categories select'); // Sélectionne le premier menu déroulant (select)
+                                                                      // situé à l'intérieur de l'élément ayant l'id "categories".
+                                                                      // Il servira de modèle pour créer un nouveau select.
+    const newSelect = firstSelect.cloneNode(true);  // Clone complètement ce qui est selectionné au dessus.
+                                                    // Le paramètre "true" indique que tous les éléments enfants
+                                                    // (les options <option>) sont également copiés.
+    newSelect.selectedIndex = 0;  // on réinitialise le nouveau menu déroulant.
+                                  // L'index 0 correspond à la première option "Choisir une catégorie".
+    const div = document.createElement("div");  // Crée une nouvelle balise <div>.
+                                                // Cette div servira de conteneur pour le nouveau select.
+    div.appendChild(newSelect); // Ajoute le nouveau select à l'intérieur de la div.
+    document.getElementById("categories").appendChild(div); // Ajoute la div contenant le nouveau select
+                                                            // à la fin de l'élément ayant l'id "categories".
 }

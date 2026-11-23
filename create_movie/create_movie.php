@@ -267,7 +267,6 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
             release_date,
             duration,
             price,
-            last_modification,
             poster
         )
         VALUES
@@ -277,7 +276,6 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
             ?,
             ?,
             ?,
-            NOW(),
             ?
         )
     ");
@@ -492,8 +490,8 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
 
 
                     /**************************************************************
-                     *                        CATEGORIES                          * 
-                     **************************************************************/
+                    *                        CATEGORIES                          * 
+                    **************************************************************/
 
                     foreach (array_unique($_POST['categories']) as $idCategory) {
 
