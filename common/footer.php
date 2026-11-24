@@ -15,7 +15,7 @@
                 <h3>Social Media</h3>
                 <ul>
                     <li>
-                        <a href="#">
+                        <a href="/error.php">
                             <img src="/common/facebook.png"
                                 alt="Logo Facebook"
                                 class="social_icon">
@@ -24,7 +24,7 @@
                     </li>
 
                     <li>
-                        <a href="#">
+                        <a href="/error.php">
                             <img src="/common/instagram.png"
                                 alt="Logo Instagram"
                                 class="social_icon">
@@ -33,7 +33,7 @@
                     </li>
 
                     <li>
-                        <a href="#">
+                        <a href="/error.php">
                             <img src="/common/tiktok.png"
                                 alt="Logo TikTok"
                                 class="social_icon">
@@ -46,10 +46,10 @@
             <section class="footer_bloc">
                 <h3>Copyrights</h3>
                 <ul>
-                    <li><a href="#">Copyrights</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">About Cookies</a></li>
-                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="/error.php">Copyrights</a></li>
+                    <li><a href="/error.php">Privacy Policy</a></li>
+                    <li><a href="/error.php">About Cookies</a></li>
+                    <li><a href="/error.php">Terms of Use</a></li>
                 </ul>
             </section>
 
@@ -57,9 +57,9 @@
             <section class="footer_bloc">
                 <h3>Credits</h3>
                 <ul>
-                    <li>Devlopment : Théo et JB</li>
+                    <li>Development : Théo et JB</li>
                     <li>Design : Théo et JB</li>
-                    <li>Databases : Théo et JB</li>
+                    <li>Database : Théo et JB</li>
                     <li>© 2026 Internet Movies Database & Co</li>
                 </ul>
             </section>

@@ -31,6 +31,13 @@
     $statement->execute(['email' => $email]);
     $user = $statement->fetch(PDO::FETCH_ASSOC);
 
+    //Redirection s'il n'y a pas d'utilisateur correspondant à l'email dans la base de données
+    if (!$user) {
+        session_destroy();
+        header('Location: ../login_register/login.php');
+        exit();
+    }
+
     $firstname=$user['firstname'];
     $lastname=$user['lastname'];
     $birth_date=$user['birth_date'];
@@ -38,12 +45,39 @@
     $city=$user['city'];
     $street=$user['street'];
 
-    //Redirection s'il n'y a pas d'utilisateur correspondant à l'email dans la base de données
-    if (!$user) {
-        session_destroy();
-        header('Location: ../login_register/login.php');
-        exit();
+    // Récupération des derniers achats de l'utilisateur
+    $sql_purchases = "SELECT p.id_purchase, p.date_purchase, m.title, m.price, m.poster 
+                    FROM purchase p
+                    INNER JOIN is_in_purchase iip ON p.id_purchase = iip.id_purchase
+                    INNER JOIN movie m ON iip.id_movie = m.id_movie
+                    WHERE p.email = :email
+                    ORDER BY p.date_purchase DESC, p.id_purchase DESC";
+
+    $statement_purchases = $pdo->prepare($sql_purchases);
+    $statement_purchases->execute(['email' => $email]);
+    $raw_purchases = $statement_purchases->fetchAll(PDO::FETCH_ASSOC);
+
+    // Regroupement des films par numéro de commande
+    $purchases = [];
+    foreach($raw_purchases as $row){ //permet de récupérer les informations de tous les films de la commande
+        $id = $row['id_purchase'];   //récupération du numéro de commande
+        if(!isset($purchases[$id])){
+            //création du tableau contenant la commande
+            $purchases[$id] = [
+                'date' => $row['date_purchase'], //date de la commande
+                'total' => 0, //prix total de la commande
+                'movies' => []  //liste des film de la commande
+            ];
+        }
+        //ajout des informations du film (prix et titre)
+        $purchases[$id]['movies'][]=[
+            'title' => $row['title'],
+            'price' => $row['price'],
+        ];
+        $purchases[$id]['total']+=(float)$row['price']; //ajout du prix du film pour calculer le prix total de la commande
     }
+
+    
 
     if ($_SERVER['REQUEST_METHOD'] === "POST") {
         $email=trim($_SESSION['email']);
@@ -223,7 +257,7 @@
             <label for="username">Username</span></label>
             <input type="text" id="username" name="username" placeholder="username" value="<?php echo htmlspecialchars((string)$username); ?>" required/>
             <?php
-                if($password_error!=""){
+                if($username_error!=""){
                     echo "<p class='error_message'>$username_error</p>";
                 }
             ?>
@@ -286,6 +320,33 @@
                 <p><strong>City :</strong> <?= htmlspecialchars($user['city']) ?></p>
                 <p><strong>Zipcode :</strong> <?= htmlspecialchars($user['zipcode']) ?></p>
         
+            </div>
+
+            <hr>
+
+            <!--Permet de consulter les différents achats d'un utilisateur-->
+            <h3>Recent Purchases</h3>
+            <div class="p_info">
+                <?php if (empty($purchases)): ?>
+                    <p>You haven't made any purchases yet.</p>
+                <?php else: ?>
+                    <?php foreach ($purchases as $id_purchase => $order): ?>
+                        <div class="purchase_item">
+                            <p>
+                                <strong>Order #<?= htmlspecialchars((string)$id_purchase) ?></strong> 
+                                — <?= htmlspecialchars(date('d/m/Y H:i', strtotime($order['date']))) ?> 
+                                (Total: <strong><?= number_format($order['total'], 2) ?> €</strong>)
+                            </p>
+                            <ul>
+                                <?php foreach ($order['movies'] as $movie): ?>
+                                    <li>
+                                        <?= htmlspecialchars($movie['title']) ?> — <?= number_format((float)$movie['price'], 2) ?> €
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
+                    <?php endforeach; ?>
+                <?php endif; ?>
             </div>
 
             <hr>

@@ -19,7 +19,12 @@
         inset 0 0 15px rgba(255, 255, 255, 0.03);
 }
 
-
+#movie_page_button{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    
+}
 /***************************************************************************
 *                              POSTER                                      *
 ****************************************************************************/
@@ -97,6 +102,8 @@
     font-size: 1rem;
     border-radius: 10px;
     transition: 0.3s;
+    text-shadow: none;
+    font-family: 'Times New Roman';
 }
 
 .movie_button:hover {

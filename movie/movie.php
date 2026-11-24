@@ -210,23 +210,23 @@ $categories = $requestCategories->fetchAll(PDO::FETCH_ASSOC);
             </p>
 
             <br>
+            <div id='movie_page_button'>
+                <a class="movie_button" href="../cart/add_to_cart.php?id=<?= $movie['id_movie'] ?>">
+                    Add to Cart
+                </a>
+                <?php if(isset($_SESSION['email']) && $_SESSION['email']==='administrator@database.com'): ?>
+                <a
+                    class="movie_button"
+                    href="../create_movie/create_movie.php?id=<?= $movie['id_movie'] ?>">
 
-            <a class="movie_button" href="../cart/add_to_cart.php?id=<?= $movie['id_movie'] ?>">
-                Add to Cart
-            </a>
-            <?php if(isset($_SESSION['email']) && $_SESSION['email']==='administrator@database.com'): ?>
-            <a
-                class="movie_button"
-                href="../create_movie/create_movie.php?id=<?= $movie['id_movie'] ?>">
+                    Modify movie
 
-                Modify movie
+                </a>
 
-            </a>
-
-            <button type="button" class="movie_button" onclick="document.getElementById('deleteModal').showModal()">
-                Delete Movie
-            </button>
-
+                <button type="button" class="movie_button" onclick="document.getElementById('deleteModal').showModal()">
+                    Delete Movie
+                </button>
+            </div>
             <dialog id="deleteModal">
                 <form method="POST" action="./delete_movie.php">
                     <h3>Confirm Deletion</h3>
