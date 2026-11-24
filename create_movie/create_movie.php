@@ -1,15 +1,16 @@
 <?php
 session_start();
 require_once __DIR__ . '/../config.php';
-include ROOT_PATH . '/common/header.php';
 $links_css=['/create_movie/create_movie.css', '/common/common.css'];
 $links_js=['/create_movie/create_movie.js', '/common/common.js'];
 
 //Redireection si l'utilisateur n'est pas l'administrateur
-if ($_SESSION['email']!=='administrator@database.com') {
+if (!isset($_SESSION) || $_SESSION['email']!=='administrator@database.com') {
     header("Location: ../homepage/homepage.php");
     exit;
 }
+
+//Cette page sert à upload des informations d'un film. Cela concerne à la fois les nouveaux films comme la modification de films existants avec le mode édition
 
 /******************************************************************
  *               CONNEXION A LA BASE DE DONNEES                   *
@@ -74,7 +75,61 @@ $directors = $pdo->query("
     ORDER BY lastname
 ")->fetchAll(PDO::FETCH_ASSOC);
 
+/******************************************************************
+ *               MODE EDITION : CHARGEMENT DU FILM                *
+ ******************************************************************/
 
+$editId = (int)($_GET['id'] ?? $_POST['id_movie'] ?? 0);
+$isEditMode = ($editId > 0);
+
+$movieData = [
+    'title' => $_GET['title'] ?? '',
+    'synopsis' => '',
+    'release_date' => '',
+    'duration' => '',
+    'price' => '',
+    'poster' => ''
+];
+$movieActors = [];
+$movieDirectors = [];
+$movieCategories = [];
+
+if ($isEditMode) {
+    //Infos du film
+    $stmt = $pdo->prepare("SELECT * FROM movie WHERE id_movie = ?");
+    $stmt->execute([$editId]);
+    $fetchedMovie = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$fetchedMovie) {
+        die('Movie not found');
+    }
+    $movieData = $fetchedMovie;
+
+    //Acteurs liés au film
+    $stmt = $pdo->prepare("
+        SELECT a.firstname, a.lastname, a.birth_date 
+        FROM actor a 
+        JOIN play p ON a.id_actor = p.id_actor 
+        WHERE p.id_movie = ?
+    ");
+    $stmt->execute([$editId]);
+    $movieActors = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    //Réalisateurs liés au film
+    $stmt = $pdo->prepare("
+        SELECT d.firstname, d.lastname, d.birth_date 
+        FROM director d 
+        JOIN realise r ON d.id_director = r.id_director 
+        WHERE r.id_movie = ?
+    ");
+    $stmt->execute([$editId]);
+    $movieDirectors = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    //Catégories liées au film 
+    $stmt = $pdo->prepare("SELECT id_category FROM is_in_category WHERE id_movie = ?");
+    $stmt->execute([$editId]);
+    $movieCategories = $stmt->fetchAll(PDO::FETCH_COLUMN);
+}
 
 /******************************************************************
  *                   TRAITEMENT DU FORMULAIRE                     *
@@ -165,7 +220,7 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
          *                     UPLOAD DU POSTER                       *
          **************************************************************/
 
-        $posterName = '';   // Variable qui contiendra le nom du fichier image
+        $posterName = $isEditMode ? $movieData['poster'] : '';   // Variable qui contiendra le nom du fichier image s'il n'existe pas déjà en cas de mofication
 
         if (isset($_FILES['poster']) && $_FILES['poster']['error'] === 0) { // Vérifie qu'un fichier a bien été envoyé sans erreur et qu'il s'appelle 'poster'
             $extension = strtolower(  // Récupère l'extension du fichier et la convertit en minuscules
@@ -218,11 +273,13 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
                 FROM movie
                 WHERE title = ?
                 AND release_date = ?
+                AND id_movie != ?
                 ");
 
             $checkMovie->execute([ // Exécute la requête préparée
                 $title, // Supprime les espaces éventuels avant et après le titre
-                $release_date // Date de sortie saisie dans le formulaire
+                $release_date, // Date de sortie saisie dans le formulaire
+                $editId
             ]);
 
             if ($checkMovie->fetch()) {     // fetch() récupère la première ligne trouvée
@@ -245,7 +302,7 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
             } else {
 
                 /**************************************************************
-                 *                    INSERTION DU FILM                       *
+                 *                    INSERTION / MISE A JOUR DU FILM                       *
                  **************************************************************/
 
                 try {   // Début du bloc try: tout le code placé ici sera surveillé par PHP.
@@ -255,76 +312,111 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
                     // Toutes les modifications de la base sont mises en attente
                     // tant que commit() n'est pas exécuté
 
+                    //Gestion de la nouvelle affiche s'il y en a une
+                    if (isset($_FILES['poster']) && $_FILES['poster']['error'] === 0) {
+                        move_uploaded_file(
+                            $_FILES['poster']['tmp_name'],
+                            ROOT_PATH . '/database/posters/' . $posterName
+                        );
 
+                        // En mode édition, on supprime l'ancienne image du serveur
+                        if ($isEditMode && !empty($movieData['poster']) && $movieData['poster'] !== $posterName) {
+                            $oldPosterPath = ROOT_PATH . '/database/posters/' . $movieData['poster'];
+                            if (file_exists($oldPosterPath)) {
+                                unlink($oldPosterPath);
+                            }
+                        }
+                    }
+
+                    //Requête principale sur la table movie (UPDATE ou INSERT)
+                    if ($isEditMode) {
+                        $requestMovie = $pdo->prepare("
+                            UPDATE movie 
+                            SET title = ?, synopsis = ?, release_date = ?, duration = ?, price = ?, poster = ?
+                            WHERE id_movie = ?
+                        ");
+                        $requestMovie->execute([
+                            $title,
+                            $synopsis,
+                            $release_date,
+                            $duration,
+                            $price,
+                            $posterName,
+                            $editId
+                        ]);
+
+                        $idMovie = $editId;
+
+                        // On supprime les anciennes liaisons avant de réinsérer les nouvelles
+                        $pdo->prepare("DELETE FROM play WHERE id_movie = ?")->execute([$idMovie]);
+                        $pdo->prepare("DELETE FROM realise WHERE id_movie = ?")->execute([$idMovie]);
+                        $pdo->prepare("DELETE FROM is_in_category WHERE id_movie = ?")->execute([$idMovie]);
+
+                    }
                     // Prépare une requête SQL d'insertion dans la table movie
                     // La requête est préparée à l'avance pour sécuriser les données
                     // envoyées par l'utilisateur contre les injections SQL
-                    $requestMovie = $pdo->prepare(" 
-        INSERT INTO movie 
-        (
-            title,
-            synopsis,
-            release_date,
-            duration,
-            price,
-            poster
-        )
-        VALUES
-        (
-            ?,
-            ?,
-            ?,
-            ?,
-            ?,
-            ?
-        )
-    ");
+                    else{
+                        $requestMovie = $pdo->prepare(" 
+                            INSERT INTO movie 
+                            (
+                                title,
+                                synopsis,
+                                release_date,
+                                duration,
+                                price,
+                                poster
+                            )
+                            VALUES
+                            (
+                                ?,
+                                ?,
+                                ?,
+                                ?,
+                                ?,
+                                ?
+                            )
+                        ");
 
-                    //  -- Insertion d'une nouvelle ligne dans la table movie
-                    //         INSERT INTO movie
+                        //  -- Insertion d'une nouvelle ligne dans la table movie
+                        //         INSERT INTO movie
 
-                    //         -- Colonnes qui vont recevoir des valeurs
-                    //         (
-                    //             title,
-                    //             synopsis,
-                    //             release_date,
-                    //             duration,
-                    //             price,
-                    //             last_modification,
-                    //             poster
-                    //         )
+                        //         -- Colonnes qui vont recevoir des valeurs
+                        //         (
+                        //             title,
+                        //             synopsis,
+                        //             release_date,
+                        //             duration,
+                        //             price,
+                        //             last_modification,
+                        //             poster
+                        //         )
 
-                    //         -- Début des valeurs à insérer
-                    //         VALUES
-                    //         (
-                    //             ?,      -- titre du film
-                    //             ?,      -- synopsis
-                    //             ?,      -- date de sortie
-                    //             ?,      -- durée
-                    //             ?,      -- prix
-                    //             NOW(),  -- date et heure actuelles
-                    //             ?       -- nom du poster
-                    //         )
-                    //     ");
-
-                    move_uploaded_file( // Déplace le fichier temporaire vers le dossier posters
-                        $_FILES['poster']['tmp_name'], // Fichier temporaire créé par PHP
-                        ROOT_PATH . '/database/posters/' . $posterName // Chemin de destination final
-                    );
-
-                    $requestMovie->execute([    // Exécute la requête préparée
-                        $title,        // Valeur du champ titre saisie dans le formulaire
-                        $synopsis,     // Valeur du synopsis saisie dans le formulaire
-                        $release_date, // Date de sortie du film
-                        $duration,     // Durée du film
-                        $price,        // Prix du film
-                        $posterName    // Nom du fichier image généré lors de l'upload
-                    ]);
-
-
-                    // Récupération de l'id du film créé
-                    $idMovie = $pdo->lastInsertId();
-
+                        //         -- Début des valeurs à insérer
+                        //         VALUES
+                        //         (
+                        //             ?,      -- titre du film
+                        //             ?,      -- synopsis
+                        //             ?,      -- date de sortie
+                        //             ?,      -- durée
+                        //             ?,      -- prix
+                        //             NOW(),  -- date et heure actuelles
+                        //             ?       -- nom du poster
+                        //         )
+                        //     ");
+  
+                        $requestMovie->execute([    // Exécute la requête préparée
+                          $title         // Valeur du champ titre saisie dans le formulaire
+                          $synopsis,     // Valeur du synopsis saisie dans le formulaire
+                          $release_date, // Date de sortie du film
+                          $duration,     // Durée du film
+                          $price,        // Prix du film
+                          $posterName    // Nom du fichier image généré lors de l'upload
+                        ]);
+                      
+                        // Récupération de l'id du film créé
+                        $idMovie = $pdo->lastInsertId();
+                    }
 
 
                     /**************************************************************
@@ -335,7 +427,7 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
                     foreach ($_POST['actor_firstname'] as $key => $firstname) { // Parcourt tous les acteurs saisis dans le formulaire
 
                         $lastname = $_POST['actor_lastname'][$key]; // Récupère le nom correspondant à l'index actuel
-                        $birthdate = $_POST['actor_birthdate'][$key]; // Récupère la date de naissance correspondante
+                        $birthdate = !empty($_POST['actor_birthdate'][$key]) ? $_POST['actor_birthdate'][$key] : null; // Récupère la date de naissance correspondante
 
                         if (empty($firstname) || empty($lastname)) { // Si le prénom ou le nom est vide
                             continue; // on passe directement à l'acteur suivant
@@ -398,7 +490,7 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
                         /* Liaison film / acteur */
                         // Prépare l'insertion dans la table de liaison play
                         $linkActor = $pdo->prepare("
-            INSERT INTO play
+            INSERT IGNORE INTO play
             VALUES
             (?,?)
         ");
@@ -418,7 +510,7 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
                     foreach ($_POST['director_firstname'] as $key => $firstname) {
 
                         $lastname = $_POST['director_lastname'][$key];
-                        $birthdate = $_POST['director_birthdate'][$key];
+                        $birthdate = !empty($_POST['director_birthdate'][$key]) ? $_POST['director_birthdate'][$key] : null;
 
                         if (empty($firstname) || empty($lastname)) {
                             continue;
@@ -476,7 +568,7 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
                         /* Liaison film / réalisateur */
 
                         $linkDirector = $pdo->prepare("
-            INSERT INTO realise
+            INSERT IGNORE INTO realise
             VALUES
             (?,?)
         ");
@@ -530,6 +622,7 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
     } // fin du else : aucune erreur de validation initiale
 
 } // fin du if(isset($_POST['createMovie']))
+include ROOT_PATH . '/common/header.php';
 ?>
 
 
@@ -551,17 +644,20 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
         <!--Movie-->
         <p class="form_section">Movie</p>
 
-        <input type="text" name="title" list="moviesList" placeholder="Movie" value="<?= htmlspecialchars($_GET['title'] ?? '') ?>">
+        <input type="text" name="title" list="moviesList" placeholder="Movie" value="<?= htmlspecialchars($movieData['title']) ?>" required>
 
-        <textarea name="synopsis" placeholder="Synopsis"></textarea>
+        <textarea name="synopsis" placeholder="Synopsis"><?= htmlspecialchars($movieData['synopsis']) ?></textarea>
 
-        <input type="date" name="release_date" placeholder="Release date" required>
+        <input type="date" name="release_date" placeholder="Release date" value="<?= htmlspecialchars($movieData['release_date']) ?>" required>
 
-        <input type="time" name="duration" placeholder="Duration" required>
+        <input type="time" name="duration" placeholder="Duration" value="<?= htmlspecialchars($movieData['duration']) ?>" required>
 
-        <input type="number" step="0.01" name="price" placeholder="Price" required>
+        <input type="number" step="0.01" name="price" placeholder="Price" value="<?= htmlspecialchars($movieData['price']) ?>" required>
 
-        <input type="file" name="poster" accept=".jpg,.jpeg" required>
+        <?php if ($isEditMode && !empty($movieData['poster'])): ?>
+            <p>Current poster : <strong><?= htmlspecialchars($movieData['poster']) ?></strong> (leave empty to keep current)</p>
+        <?php endif; ?>
+        <input type="file" name="poster" accept=".jpg,.jpeg" <?= $isEditMode ? '' : 'required' ?>>
 
 
         <!--Actors-->
@@ -576,15 +672,16 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
         -->
 
         <div id="actors">
-            <div>
-
-                <input type="text" name="actor_firstname[]" list="actorsList" placeholder="Firstname">
-
-                <input type="text" name="actor_lastname[]" placeholder="Lastname">
-
-                <input type="date" name="actor_birthdate[]">
-
-            </div>
+            <?php 
+            $actorsToDisplay = !empty($movieActors) ? $movieActors : [['firstname' => '', 'lastname' => '', 'birth_date' => '']];
+            foreach ($actorsToDisplay as $act): 
+            ?>
+                <div>
+                    <input type="text" name="actor_firstname[]" list="actorsList" placeholder="Firstname" value="<?= htmlspecialchars($act['firstname']) ?>">
+                    <input type="text" name="actor_lastname[]" placeholder="Lastname" value="<?= htmlspecialchars($act['lastname']) ?>">
+                    <input type="date" name="actor_birthdate[]" value="<?= htmlspecialchars($act['birth_date'] ?? '') ?>">
+                </div>
+            <?php endforeach; ?>
         </div>
 
         <button type="button" onclick="addActor()">
@@ -601,15 +698,16 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
         <p class="form_section">Directors</p>
 
         <div id="directors">
-            <div>
-
-                <input type="text" name="director_firstname[]" list="directorsList" placeholder="Firstname">
-
-                <input type="text" name="director_lastname[]" placeholder="Lastname">
-
-                <input type="date" name="director_birthdate[]">
-
-            </div>
+            <?php 
+            $directorsToDisplay = !empty($movieDirectors) ? $movieDirectors : [['firstname' => '', 'lastname' => '', 'birth_date' => '']];
+            foreach ($directorsToDisplay as $dir): 
+            ?>
+                <div>
+                    <input type="text" name="director_firstname[]" list="directorsList" placeholder="Firstname" value="<?= htmlspecialchars($dir['firstname']) ?>">
+                    <input type="text" name="director_lastname[]" placeholder="Lastname" value="<?= htmlspecialchars($dir['lastname']) ?>">
+                    <input type="date" name="director_birthdate[]" value="<?= htmlspecialchars($dir['birth_date'] ?? '') ?>">
+                </div>
+            <?php endforeach; ?>
         </div>
 
         <button type="button" onclick="addDirector()">
@@ -622,19 +720,19 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
 
         <div id="categories">
 
-            <select name="categories[]">
-                
-                <option value="">-- Select a Category --</option>
-
-                <?php foreach ($categories as $category): ?>
-
-                    <option value="<?= $category['id_category'] ?>">
-                        <?= $category['name'] ?>
-                    </option>
-
-                <?php endforeach; ?>
-
-            </select>
+            <?php 
+                $categoriesToDisplay = !empty($movieCategories) ? $movieCategories : [''];
+                foreach ($categoriesToDisplay as $selectedCatId): 
+            ?>
+                <select name="categories[]">
+                    <option value="">-- Select a Category --</option>
+                    <?php foreach ($categories as $category): ?>
+                        <option value="<?= $category['id_category'] ?>" <?= ($category['id_category'] == $selectedCatId) ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($category['name']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            <?php endforeach; ?>
 
         </div>
 
@@ -642,8 +740,8 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
             Add a Category
         </button>
 
-
-        <input type="submit" name="createMovie" value="Create a Film">
+        
+        <input type="submit" name="createMovie" value="<?= $isEditMode ? 'Save Changes' : 'Create a Film' ?>">
 
     </form>
 
