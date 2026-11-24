@@ -1,3 +1,17 @@
+<!-- Cette page sert à finaliser un achat.
+
+Lorsque l'utilisateur clique sur "Confirm Purchase", 
+cette page se lance et exécute plusieurs 
+actions dans un ordre précis :
+
+vérifie que l'utilisateur est connecté
+crée une nouvelle commande dans la table purchase
+récupère tous les films présents dans le panier (cart).
+associe chaque film à cette commande dans la table is_in_purchase.
+vide le panier.
+valide définitivement les modifications dans la base de données.
+redirige l'utilisateur vers la page de confirmation d'achat. -->
+
 <?php
 
 session_start();
@@ -8,6 +22,12 @@ require_once ROOT_PATH . '/database/database.php';
 $links_css = ['/cart/cart.css', '/common/common.css'];
 
 include ROOT_PATH . '/common/header.php';
+
+
+
+/*****************************************************************
+*                  UTILISATEUR CONNECTE?                         *
+******************************************************************/
 
 if (!isset($_SESSION['email'])) {
 
@@ -54,26 +74,20 @@ foreach ($movies as $movie) {
     <div class="purchase_ticket">
 
         <h1 class="ticket_title">
-
             Purchase Successful !
-
         </h1>
 
         <p class="order_number">
-
             Order #<?= $idPurchase ?>
-
         </p>
 
         <div class="ticket_separator"></div>
 
         <p>
-
             Date :
             <?= htmlspecialchars(
                 $movies[0]['date_purchase'] ?? ''
             ) ?>
-
         </p>
 
         <div class="ticket_separator"></div>
@@ -83,15 +97,11 @@ foreach ($movies as $movie) {
             <div class="ticket_movie">
 
                 <span>
-
                     <?= htmlspecialchars($movie['title']) ?>
-
                 </span>
 
                 <span>
-
                     <?= htmlspecialchars($movie['price']) ?> €
-
                 </span>
 
             </div>
@@ -101,10 +111,8 @@ foreach ($movies as $movie) {
         <div class="ticket_separator"></div>
 
         <h2 class="ticket_total">
-
             Total :
             <?= number_format($total, 2) ?> €
-
         </h2>
 
     </div>

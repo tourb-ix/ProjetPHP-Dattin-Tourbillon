@@ -83,9 +83,10 @@ $movies = $requestMovies->fetchAll(PDO::FETCH_ASSOC); // récupère les 5 films 
 
                 <div class="slide">
 
-                    <img
-                        src="../database/posters/<?= htmlspecialchars($movie['poster']) ?>"
-                        alt="<?= htmlspecialchars($movie['title']) ?>">
+                    <a href="/movie/movie.php?id=<?= $movie['id_movie'] ?>">
+                        <img src="../database/posters/<?= htmlspecialchars($movie['poster']) ?>"
+                             alt="<?= htmlspecialchars($movie['title']) ?>">
+                    </a>
 
                     <div class="slide-content">
 

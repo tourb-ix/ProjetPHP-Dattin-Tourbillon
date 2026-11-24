@@ -4,7 +4,7 @@
                 <ul>
                     <li><a href="/homepage/homepage.php">Home</a></li>
                     <li><a href="/search/search.php">Search</a></li>
-                    <li><a href="/category/category.php">Categories</a></li>
+                    <li><a href="/category/categories.php">Categories</a></li>
                     <li><a href="/profile/profile.php">Profile</a></li>
                     <li><a href="/login_register/register.php">Register</a></li>
                     <li><a href="/login_register/login.php">Login</a></li>

@@ -404,14 +404,16 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
                         //             ?       -- nom du poster
                         //         )
                         //     ");
-                        $requestMovie->execute([
-                            $title,
-                            $synopsis,
-                            $release_date,
-                            $duration,
-                            $price,
-                            $posterName
+  
+                        $requestMovie->execute([    // Exécute la requête préparée
+                          $title         // Valeur du champ titre saisie dans le formulaire
+                          $synopsis,     // Valeur du synopsis saisie dans le formulaire
+                          $release_date, // Date de sortie du film
+                          $duration,     // Durée du film
+                          $price,        // Prix du film
+                          $posterName    // Nom du fichier image généré lors de l'upload
                         ]);
+                      
                         // Récupération de l'id du film créé
                         $idMovie = $pdo->lastInsertId();
                     }
@@ -580,8 +582,8 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
 
 
                     /**************************************************************
-                     *                        CATEGORIES                          * 
-                     **************************************************************/
+                    *                        CATEGORIES                          * 
+                    **************************************************************/
 
                     foreach (array_unique($_POST['categories']) as $idCategory) {
 

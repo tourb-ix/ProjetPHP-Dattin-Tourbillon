@@ -23,7 +23,6 @@ include ROOT_PATH . '/common/header.php';
 $idMovie = (int)($_GET['id'] ?? 0);
 
 if ($idMovie <= 0) {
-
     die('Movie not found');
 }
 
@@ -44,7 +43,6 @@ $requestMovie->execute([
 $movie = $requestMovie->fetch(PDO::FETCH_ASSOC);
 
 if (!$movie) {
-
     die('Movie not found');
 }
 
@@ -123,45 +121,34 @@ $categories = $requestCategories->fetchAll(PDO::FETCH_ASSOC);
 
         <div class="movie_page_poster">
 
-            <img
-                src="../database/posters/<?= htmlspecialchars($movie['poster']) ?>"
-                alt="<?= htmlspecialchars($movie['title']) ?>">
+            <img src="../database/posters/<?= htmlspecialchars($movie['poster']) ?>"
+                 alt="<?= htmlspecialchars($movie['title']) ?>">
 
         </div>
 
         <div class="movie_page_info">
 
             <h1 class="main-title">
-
                 <?= htmlspecialchars($movie['title']) ?>
-
             </h1>
 
             <p>
-
                 <strong>Release year :</strong>
 
                 <?= date(
                     'Y',
                     strtotime($movie['release_date'])
                 ) ?>
-
             </p>
 
             <p>
-
                 <strong>Duration :</strong>
-
                 <?= htmlspecialchars($movie['duration']) ?>
-
             </p>
 
             <p>
-
                 <strong>Price :</strong>
-
                 <?= htmlspecialchars($movie['price']) ?> €
-
             </p>
 
             <br>
@@ -171,13 +158,11 @@ $categories = $requestCategories->fetchAll(PDO::FETCH_ASSOC);
             <?php foreach ($directors as $director): ?>
 
                 <p>
-
                     <?= htmlspecialchars(
                         $director['firstname']
                         . ' '
                         . $director['lastname']
                     ) ?>
-
                 </p>
 
             <?php endforeach; ?>
@@ -189,13 +174,11 @@ $categories = $requestCategories->fetchAll(PDO::FETCH_ASSOC);
             <?php foreach ($actors as $actor): ?>
 
                 <p>
-
                     <?= htmlspecialchars(
                         $actor['firstname']
                         . ' '
                         . $actor['lastname']
                     ) ?>
-
                 </p>
 
             <?php endforeach; ?>
@@ -207,11 +190,9 @@ $categories = $requestCategories->fetchAll(PDO::FETCH_ASSOC);
             <?php foreach ($categories as $category): ?>
 
                 <p>
-
                     <?= htmlspecialchars(
                         $category['name']
                     ) ?>
-
                 </p>
 
             <?php endforeach; ?>
@@ -221,23 +202,17 @@ $categories = $requestCategories->fetchAll(PDO::FETCH_ASSOC);
             <h2>Synopsis</h2>
 
             <p>
-
                 <?= nl2br(
                     htmlspecialchars(
                         $movie['synopsis']
                     )
                 ) ?>
-
             </p>
 
             <br>
 
-            <a
-                class="movie_button"
-                href="../cart/add_to_cart.php?id=<?= $movie['id_movie'] ?>">
-
+            <a class="movie_button" href="../cart/add_to_cart.php?id=<?= $movie['id_movie'] ?>">
                 Add to Cart
-
             </a>
             <?php if(isset($_SESSION['email']) && $_SESSION['email']==='administrator@database.com'): ?>
             <a
@@ -272,9 +247,7 @@ $categories = $requestCategories->fetchAll(PDO::FETCH_ASSOC);
             </dialog>
             <?php endif ?>
         </div>
-
     </div>
-
 </main>
 
 <?php include ROOT_PATH . '/common/footer.php'; ?>

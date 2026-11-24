@@ -1,3 +1,11 @@
+<!-- objectif : afficher toutes les catégories de films.
+
+se connecte à la base de données
+récupére toutes les catégories
+trie les catégories par ordre alphabétique.
+affiche chaque catégorie sous forme de carte cliquable.
+redirige vers category.php avec l'identifiant de la catégorie pour afficher les films y appartenant -->
+
 <?php
 
 session_start();

@@ -1,3 +1,12 @@
+<!-- objectif : afficher tous les films appartenant à une catégorie donnée.
+
+récupère l'identifiant de la catégorie dans l'URL (?id=...)
+vérifie que la catégorie existe
+récupère les informations de la catégorie.
+récupère tous les films associés à cette catégorie grâce à la table de liaison is_in_category
+affiche les films sous forme de vignettes cliquables
+chaque vignette redirige vers la fiche détaillée du film (movie.php) -->
+
 <?php
 
 session_start();

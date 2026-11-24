@@ -6,22 +6,14 @@
 
     width: 90%;
     max-width: 1400px;
-
     margin: auto;
-
     display: flex;
     gap: 40px;
-
     align-items: flex-start;
-
     padding: 30px;
-
     background: rgba(20, 20, 20, 0.92);
-
     border: 2px solid #d4af37;
-
     border-radius: 15px;
-
     box-shadow:
         0 0 25px rgba(0, 0, 0, 0.6),
         inset 0 0 15px rgba(255, 255, 255, 0.03);
@@ -33,21 +25,15 @@
 ****************************************************************************/
 
 .movie_page_poster {
-
     flex-shrink: 0;
 }
 
 .movie_page_poster img {
-
     width: 320px;
-
     border-radius: 10px;
-
     border: 2px solid #d4af37;
-
-    box-shadow:
-        0 0 20px rgba(212, 175, 55, 0.3),
-        0 4px 15px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3),
+                0 4px 15px rgba(0, 0, 0, 0.5);
 }
 
 
@@ -56,38 +42,28 @@
 ****************************************************************************/
 
 .movie_page_info {
-
     flex: 1;
 }
 
 .movie_page_info h1 {
-
     margin-bottom: 25px;
 }
 
 .movie_page_info h2 {
-
     text-align: left;
-
     color: #ffd700;
-
     margin-top: 25px;
     margin-bottom: 10px;
-
     border-bottom: 1px solid #d4af37;
-
     padding-bottom: 5px;
 }
 
 .movie_page_info p {
-
     margin-bottom: 8px;
-
     line-height: 1.6;
 }
 
 .movie_page_info strong {
-
     color: #ffd700;
 }
 
@@ -97,7 +73,6 @@
 ****************************************************************************/
 
 .movie_page_info p:last-of-type {
-
     line-height: 1.8;
 }
 
@@ -107,37 +82,25 @@
 ****************************************************************************/
 
 .movie_button {
-
     display: inline-block;
-
     margin-top: 20px;
-
     padding: 15px 25px;
-
     text-decoration: none;
-
     background: linear-gradient(
         to bottom,
         #fff3aa,
         #d4af37,
         #8f6b00
     );
-
     color: black;
-
     font-weight: bold;
-
     font-size: 1rem;
-
     border-radius: 10px;
-
     transition: 0.3s;
 }
 
 .movie_button:hover {
-
     transform: translateY(-2px);
-
     box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
 }
 
@@ -154,26 +117,20 @@ dialog h3, dialog p{
 ****************************************************************************/
 
 @media (max-width: 900px) {
-
     .movie_page {
-
         flex-direction: column;
-
         align-items: center;
     }
 
     .movie_page_poster img {
-
         width: 250px;
     }
 
     .movie_page_info {
-
         width: 100%;
     }
 
     .movie_page_info h2 {
-
         text-align: center;
     }
 }
