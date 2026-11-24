@@ -5,12 +5,19 @@ $links_js = ['/homepage/homepage.js', '/common/common.js'];
 require_once __DIR__ . '/../config.php';
 include ROOT_PATH . '/common/header.php';
 
+if(isset($_SESSION['message_admin'])){
+    $message_admin=$_SESSION['message_admin'];
+    unset($_SESSION['message_admin']);
+}
+else{
+    $message_admin='';
+}
 
 /******************************************************************
  *                  CONNEXION A LA BASE DE DONNEES                *
  ******************************************************************/
 
-$pdo = new PDO(
+$pdo = new PDO( 
     "mysql:host=localhost;dbname=imdbco;charset=utf8",
     "root",
     ""
@@ -49,6 +56,9 @@ $movies = $requestMovies->fetchAll(PDO::FETCH_ASSOC); // récupère les 5 films 
             <span class="welcome-user">
                 <?= htmlspecialchars($_SESSION['username']) ?>
             </span>
+            <p class="success_message">
+                <?= htmlspecialchars($message_admin) ?>
+            </p>
         <?php endif; ?>
     </h1>
 

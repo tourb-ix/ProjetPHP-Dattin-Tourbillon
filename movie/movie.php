@@ -2,6 +2,13 @@
 
 session_start();
 
+//Génération d'un token unique quiajoute un niveau de sécurité (empêche le vol de session)
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$errorMessage = $_SESSION['error'] ?? null;
+unset($_SESSION['error']);
+
 require_once __DIR__ . '/../config.php';
 require_once ROOT_PATH . '/database/database.php';
 
@@ -109,7 +116,9 @@ $categories = $requestCategories->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <main>
-
+    <?php if ($errorMessage): ?>
+        <p class='error_message'>$error_message</p>
+    <?php endif; ?>
     <div class="movie_page">
 
         <div class="movie_page_poster">
@@ -230,7 +239,38 @@ $categories = $requestCategories->fetchAll(PDO::FETCH_ASSOC);
                 Add to Cart
 
             </a>
+            <?php if(isset($_SESSION['email']) && $_SESSION['email']==='administrator@database.com'): ?>
+            <a
+                class="movie_button"
+                href="../create_movie/create_movie.php?id=<?= $movie['id_movie'] ?>">
 
+                Modify movie
+
+            </a>
+
+            <button type="button" class="movie_button" onclick="document.getElementById('deleteModal').showModal()">
+                Delete Movie
+            </button>
+
+            <dialog id="deleteModal">
+                <form method="POST" action="./delete_movie.php">
+                    <h3>Confirm Deletion</h3>
+                    <p>Enter the administrator password to permanently delete <strong><?= htmlspecialchars($movie['title']) ?></strong> :</p>
+                    
+                    <input type="hidden" name="id_movie" value="<?= $movie['id_movie'] ?>">
+                    <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
+                    
+                    <div>
+                        <input type="password" name="admin_password" placeholder="Admin password" required style="padding: 8px; width: 100%;">
+                    </div>
+                    
+                    <div>
+                        <button type="button" onclick="document.getElementById('deleteModal').close()">Cancel</button>
+                        <button type="submit">Confirm Delete</button>
+                    </div>
+                </form>
+            </dialog>
+            <?php endif ?>
         </div>
 
     </div>
