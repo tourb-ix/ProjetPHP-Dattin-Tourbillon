@@ -406,7 +406,7 @@ if (isset($_POST['createMovie'])) { // Vérifie que le bouton "Créer le film" a
                         //     ");
   
                         $requestMovie->execute([    // Exécute la requête préparée
-                          $title         // Valeur du champ titre saisie dans le formulaire
+                          $title,         // Valeur du champ titre saisie dans le formulaire
                           $synopsis,     // Valeur du synopsis saisie dans le formulaire
                           $release_date, // Date de sortie du film
                           $duration,     // Durée du film
